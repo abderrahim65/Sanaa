@@ -1,0 +1,861 @@
+Infinall                                                                 SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  SANAA — Cahier des charges fonctionnel
+  et technique
+
+  SANAA
+
+  Cahier des charges fonctionnel et technique
+
+  Projet : application web de préparation et de suivi des commandes artisanales sur mesure.
+  Équipe : 3 étudiants développeurs.
+  Durée proposée : 12 semaines, à confirmer avec l’encadrant.
+  Budget logiciel et services obligatoire : 0 DH, avec exécution sur les ordinateurs
+  existants.
+  Version : 1.0, proposition à valider.
+
+
+
+  1. Présentation du projet
+
+  1.1. Concept
+  SANAA permet à un client de décrire un objet artisanal souhaité, de retrouver des
+  réalisations proches grâce à une recherche sémantique, de préparer une demande
+  structurée et de suivre un devis validé par l’artisan.
+
+  Le prototype se concentre sur un atelier de petit mobilier et d’objets décoratifs en
+  bois : tables d’appoint, étagères et tabourets.
+
+  Ce choix rend la 3D utile : le client peut examiner une forme sous plusieurs angles avant de
+  transmettre sa demande.
+
+  Exemple de parcours :
+
+  Un client cherche « une petite table pour un salon étroit, en bois clair, avec du rangement ».
+  SANAA propose des références pertinentes, permet d’en consulter certaines en 3D, puis
+  transforme la sélection en demande de devis avec dimensions, finition, quantité et date
+  souhaitée.
+
+  L’artisan vérifie la faisabilité, propose son prix et son délai. Le client accepte une version
+  précise du devis. L’atelier suit ensuite la fabrication.
+
+  1.2. Problème traité
+  Le projet part de trois hypothèses terrain :
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                             Page 1 of 16
+Infinall                                                                 SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+           Une demande répartie entre messages, photos et conversations devient difficile à
+           retrouver.
+           Une photo seule ne permet pas toujours de comprendre les proportions d’un objet.
+           Une description imprécise provoque des échanges supplémentaires avant
+           l’établissement d’un devis.
+
+  Ces hypothèses devront être vérifiées auprès d’au moins deux artisans et trois clients
+  potentiels en première semaine. Elles ne constituent pas des résultats d’enquête déjà
+  obtenus.
+
+  Le contexte est pertinent : le ministère marocain décrit l’artisanat comme une économie de
+  proximité et rapporte 2,4 millions d’emplois directs dans ses données de 2022. Ce chiffre
+  contextualise le secteur, sans démontrer à lui seul le besoin pour SANAA. [17]
+
+  1.3. Positionnement
+  SANAA n’est pas une marketplace généraliste.
+
+  Le MVP est un outil pour un atelier pilote, centré sur :
+
+   1. La clarification du besoin.
+   2. La recherche de références.
+   3. L’accord sur un devis versionné.
+   4. Le suivi de fabrication.
+
+  Aucun paiement en ligne, transporteur ou commission n’est nécessaire.
+
+
+
+  2. Objectifs
+
+  2.1. Objectifs fonctionnels
+           Centraliser chaque demande dans un dossier.
+           Réduire les omissions grâce à des champs obligatoires.
+           Aider à retrouver des références même sans connaître leur nom.
+           Présenter trois références de démonstration en 3D.
+           Conserver une trace de la version du devis acceptée.
+           Donner au client une visibilité sur l’avancement.
+
+  2.2. Objectifs pédagogiques
+           Construire un frontend Angular structuré.
+           Développer une API métier ASP.NET Core.
+           Concevoir une base relationnelle et ses migrations.
+           Réaliser une intégration IA mesurée, pas uniquement un appel à un chatbot.
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                             Page 2 of 16
+Infinall                                                                 SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+           Mettre en place des pratiques MLOps : données versionnées, évaluation, suivi des
+           expériences, publication d’un modèle et retour arrière.
+           Préparer une démonstration reproductible sans services payants.
+
+  2.3. Hypothèses de planification
+  Charge indicative : 12 heures par personne et par semaine pendant 12 semaines,
+  soit 432 heures-personnes.
+
+  Cette estimation comprend développement, tests, documentation et soutenance. Elle doit
+  être ajustée si le calendrier universitaire diffère.
+
+
+
+  3. Contraintes et décisions structurantes
+
+  3.1. Angular, pas AngularJS 1.x
+  Le terme « angular.js » est interprété ici comme Angular moderne en TypeScript, et non
+  l’ancien AngularJS 1.x.
+
+  La version majeure supportée et compatible avec les dépendances sera fixée au démarrage,
+  puis verrouillée dans le dépôt. La politique officielle Angular sert de référence pour cette
+  décision. [21]
+
+  Si l’établissement impose réellement AngularJS 1.x, ce point doit être clarifié avant le
+  développement.
+
+  3.2. Backend .NET conservé
+  ASP.NET Core porte :
+
+           L’authentification et les autorisations.
+           Les règles métier.
+           Les accès à la base.
+           Les demandes, devis et commandes.
+           Les échanges avec le service IA.
+
+  Un petit service Python interne est autorisé pour l’IA. Il ne remplace pas le backend .NET.
+
+  3.3. Définition du budget gratuit
+  L’objectif de 0 DH concerne les licences, abonnements et services nécessaires à la
+  réalisation.
+
+  Il suppose :
+
+           Des ordinateurs déjà disponibles.
+           Une connexion Internet déjà disponible.
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                             Page 3 of 16
+Infinall                                                                                            SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+           Une démonstration locale ou sur le réseau de l’établissement.
+
+  L’électricité, le matériel et une éventuelle connexion supplémentaire ne sont pas
+  gratuitement fournis par le stack.
+
+  Un hébergement public permanent avec disponibilité garantie ne fait pas partie
+  de cet engagement.
+
+
+
+  4. Utilisateurs et droits
+
+     Rôle                         Accès principaux                                            Restrictions
+
+     Visiteur                     Catalogue, recherche, fiches publiques                      Aucun dossier privé
+
+     Client                       Demandes, messages, devis et commandes                      Aucun accès aux dossiers d’autrui
+                                  personnels
+
+     Artisan                      Catalogue, demandes reçues, devis, fabrication              Pas de gestion des rôles
+                                                                                              administratifs
+
+     Administrateur               Comptes, rôles, paramètres et journal technique             Actions sensibles tracées
+
+
+  Pour simplifier le prototype, un seul atelier est géré. Plusieurs comptes artisans peuvent
+  appartenir à cet atelier.
+
+
+
+  5. Périmètre fonctionnel
+
+  5.1. Fonctionnalités indispensables
+
+     ID         Fonctionnalité                        Description                                                                  Priorité
+
+     F01        Authentification                      Connexion, déconnexion et rôles                                              MVP
+
+     F02        Catalogue                             Création, modification, publication et archivage                             MVP
+
+     F03        Filtres                               Catégorie, matière, dimensions indicatives                                   MVP
+
+     F04        Recherche IA                          Classement sémantique des références                                         MVP
+
+     F05        Fiche produit                         Photos, description, dimensions et contraintes                               MVP
+
+     F06        Consultation 3D                       Rotation et zoom sur trois références                                        MVP
+
+     F07        Demande structurée                    Dimensions, finition, quantité, besoin et date souhaitée                     MVP
+
+     F08        Échanges par dossier                  Messages textuels horodatés, sans temps réel obligatoire                     MVP
+
+     F09        Devis versionné                       Lignes, prix en DH, délai et validité                                        MVP
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                                        Page 4 of 16
+Infinall                                                                                           SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+     ID         Fonctionnalité                        Description                                                                 Priorité
+
+     F10        Acceptation du devis                  Accord sur une version immuable                                             MVP
+
+     F11        Suivi de commande                     États de fabrication et historique                                          MVP
+
+     F12        Pilotage IA                           Version active, qualité mesurée et retours utilisateurs                     MVP
+
+
+
+  5.2. Fonctions complémentaires
+  À développer uniquement après validation du MVP :
+
+           Personnalisation visuelle limitée de la couleur d’un objet 3D.
+           Impression du devis depuis une page HTML dédiée.
+           Tableau de bord des délais constatés.
+           Interface arabe et gestion droite à gauche.
+           Comparaison de deux références.
+           Notifications dans l’application.
+
+
+  5.3. Hors périmètre
+           Paiement réel et facturation réglementaire.
+           Application mobile native.
+           Marketplace multi-ateliers.
+           Messagerie audio, transcription et traduction de darija.
+           Génération 3D à chaque requête utilisateur.
+           Calcul automatique fiable de fabrication ou de résistance.
+           Estimation IA du prix.
+           Entraînement d’un grand modèle de langage.
+           Kubernetes et architecture à nombreux microservices.
+
+
+
+  6. Parcours et règles métier
+
+  6.1. Rechercher une référence
+   1. Le visiteur saisit une description.
+   2. Il peut appliquer des filtres.
+   3. Le système affiche les références correspondant aux filtres, classées par pertinence.
+   4. Si aucune référence ne respecte les filtres, le système le signale.
+   5. Si l’IA est indisponible, une recherche textuelle classique reste accessible.
+
+  Un score de similarité n’est jamais présenté comme une probabilité de satisfaction.
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                                       Page 5 of 16
+Infinall                                                                  SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  6.2. Déposer une demande
+  Le client renseigne :
+
+           Catégorie d’objet.
+           Dimensions souhaitées en centimètres.
+           Matière et finition, ou « à conseiller ».
+           Quantité.
+           Description libre.
+           Référence éventuelle.
+           Date souhaitée, explicitement non garantie.
+
+  Le système signale les informations manquantes avec des règles déterministes. Cette
+  validation de formulaire n’est pas présentée comme de l’IA.
+
+  6.3. Établir et accepter un devis
+           Le devis comporte un numéro, une version, des lignes, un montant total, un délai et une
+           date de validité.
+           Les montants sont calculés côté serveur avec des types décimaux.
+           Une version envoyée n’est pas modifiée silencieusement.
+           Une modification crée une nouvelle version.
+           Une seule version peut être acceptée pour une demande.
+           Une version expirée ou remplacée ne peut pas être acceptée.
+           L’acceptation crée la commande dans la même transaction.
+           Une requête répétée ne doit pas créer deux commandes.
+
+  Le devis est un document pédagogique. Toute utilisation commerciale réelle exige une
+  validation de ses mentions et de son cadre juridique.
+
+  6.4. Suivre la fabrication
+  États autorisés :
+
+  Confirmée → En préparation → En fabrication → Prête → Remise
+
+  L’annulation est un état distinct, réservé aux règles de gestion définies avec l’atelier.
+
+  Chaque transition conserve l’auteur et la date. Le client consulte l’historique mais ne
+  modifie pas l’état de fabrication.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                              Page 6 of 16
+Infinall                                                                 SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  7. Spécification de l’intelligence artificielle
+
+  7.1. Fonction principale : recherche sémantique
+  La recherche doit comprendre la proximité entre un besoin et une description produit.
+
+  Exemple : « meuble peu encombrant pour poser une lampe » doit pouvoir retrouver une «
+  table d’appoint compacte », même si les mots exacts diffèrent.
+
+  Approche :
+
+   1. Construire un texte descriptif pour chaque référence.
+   2. Calculer son embedding.
+   3. Calculer l’embedding de la requête.
+   4. Classer les références admissibles par similarité cosinus.
+   5. Retourner les identifiants et scores.
+   6. Laisser .NET charger les données publiques et appliquer les contrôles finaux.
+
+  Modèle candidat : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 , dont la
+  fiche annonce une licence Apache-2.0. [31][32]
+
+  Le français est la langue de recette. L’arabe et la darija restent des pistes à mesurer, sans
+  garantie anticipée.
+
+  7.2. Données
+  Objectifs pédagogiques :
+
+           60 références de catalogue rédigées par l’équipe.
+           100 requêtes de recherche annotées.
+           Pour chaque requête : références pertinentes et niveau de pertinence.
+           Identification explicite des données fictives.
+
+  Répartition proposée :
+
+           60 requêtes pour le développement.
+           20 pour la validation.
+           20 pour le test final.
+
+  Les paraphrases proches doivent rester dans le même sous-ensemble pour limiter les fuites.
+
+  Les deux membres non responsables de l’IA annotent les requêtes. Les désaccords sont
+  discutés et documentés.
+
+
+  7.3. Comparaison et métriques
+  Comparer deux approches :
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                             Page 7 of 16
+Infinall                                                                      SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+           Baseline : TF-IDF et similarité cosinus.
+           Candidate : embeddings multilingues.
+
+  Mesures :
+
+           Recall@5 : part des références pertinentes retrouvées dans les cinq premiers résultats.
+           nDCG@5 : qualité de l’ordre des résultats.
+           Latence p50 et p95.
+           Taux d’échec technique.
+           Retours « utile / pas utile ».
+
+  Objectifs de recette, pas résultats annoncés :
+
+           Recall@5 ≥ 0,80 sur le jeu final.
+           Absence de régression importante de nDCG@5 par rapport à la baseline.
+           p95 de recherche inférieur à 2 secondes à chaud, sur la machine de démonstration, avec
+           cinq recherches simultanées.
+
+  Le rapport doit préciser les conditions de mesure et la petite taille du jeu de test. Si la
+  candidate ne fait pas mieux, conserver la baseline et expliquer le résultat.
+
+  7.4. MLOps minimal mais réel
+           Git pour le code et le petit jeu de données JSON/CSV.
+           Empreinte de chaque version du catalogue et du jeu d’évaluation.
+           MLflow local pour paramètres, métriques et artefacts.
+           Révision exacte du modèle enregistrée.
+           Script reproductible d’indexation.
+           Publication atomique d’un couple « modèle + index ».
+           Contrôle de compatibilité entre modèle et embeddings.
+           Conservation de la version précédente pour retour arrière.
+           Journalisation de la latence, du statut et de la version active.
+
+  Les requêtes brutes ne sont pas conservées par défaut. L’analyse de leur contenu nécessite
+  une politique explicite.
+
+  Un fine-tuning n’est pas indispensable. Il ne sera envisagé qu’après constitution de données
+  suffisantes et identification d’une faiblesse mesurable.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                  Page 8 of 16
+Infinall                                                                               SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  8. Architecture et stack
+
+  8.1. Architecture retenue
+  Navigateur Angular → API ASP.NET Core → PostgreSQL
+
+  API ASP.NET Core → service IA Python privé
+
+  Scripts IA → données versionnées, index et MLflow local
+
+  Les fichiers 3D sont préparés avant la démonstration, puis distribués comme fichiers
+  statiques.
+
+
+  8.2. Technologies
+
+                                                                                                     Coût logiciel
+     Couche                         Choix                          Usage
+                                                                                                     prévu
+
+     Frontend                       Angular, TypeScript, CSS       Application web                   0 DH
+
+     UI                             Angular Material               Formulaires et                    0 DH
+                                                                   composants
+
+     Backend                        ASP.NET Core sur .NET 10 LTS   API métier                        0 DH
+
+     Accès données                  EF Core et Npgsql              PostgreSQL et                     0 DH
+                                                                   migrations
+
+     Authentification               ASP.NET Core Identity          Comptes et rôles                  0 DH
+
+     Base                           PostgreSQL local               Données métier                    0 DH
+
+     IA                             Python, FastAPI, Sentence      Recherche sémantique              0 DH
+                                    Transformers
+
+     Baseline                       scikit-learn                   TF-IDF et évaluation              0 DH
+
+     Suivi ML                       MLflow local                   Expériences et artefacts          0 DH
+
+     Création 3D                    Blender                        Modèles et rendus                 0 DH
+
+     Affichage 3D                   model-viewer                   Visualisation GLB                 0 DH
+
+     Tests                          xUnit, pytest, Playwright      Tests automatisés                 0 DH
+
+     Versionnement                  Git                            Collaboration                     0 DH
+
+
+  .NET 10 est choisi pour son support LTS annoncé jusqu’au 14 novembre 2028. [5]
+
+  Blender est un logiciel libre. [35][36] model-viewer est un composant web adapté à l’affichage
+  interactif de modèles 3D. [40][41]
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                           Page 9 of 16
+Infinall                                                                                         SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  Toutes les dépendances directes et ressources graphiques doivent figurer dans un fichier
+   THIRD_PARTY_NOTICES.md , avec version, origine et licence.
+
+
+  8.3. Déploiement de référence
+  Le déploiement obligatoire est local :
+
+           PostgreSQL installé localement.
+           API .NET servant l’application Angular compilée.
+           Service IA écoutant uniquement sur l’interface locale.
+           Modèle et index téléchargés à l’avance.
+           MLflow accessible uniquement aux développeurs.
+
+  Ce choix évite de dépendre de quotas, de cartes bancaires ou d’offres promotionnelles.
+
+  Une conteneurisation Linux peut être ajoutée pour la reproductibilité, mais elle n’est pas
+  nécessaire au premier lancement.
+
+  8.4. Machine IA
+  Le PC ASUS TUF Gaming F16 avec 32 Go de RAM et RTX 5050 8 Go constitue la machine
+  principale pour les expériences.
+
+  La recherche sémantique doit également fonctionner sur CPU. La démonstration n’a donc
+  pas besoin d’une disponibilité GPU permanente.
+
+  L’inférence réelle et la compatibilité des dépendances GPU seront testées ; aucun temps
+  d’exécution spécifique n’est garanti à l’avance.
+
+
+
+  9. Modèle de données
+
+     Entité                               Champs principaux                                           Relations
+
+     User                                 Identité, rôle, statut                                      Demandes et messages
+
+     Product                              Nom, description, catégorie, dimensions, publication        Assets et demandes
+
+     ProductAsset                         Type, chemin, auteur, licence, taille                       Produit
+
+     CustomRequest                        Client, besoin, dimensions, quantité, état                  Produit facultatif
+
+     Message                              Texte, auteur, date                                         Demande
+
+     Quote                                Demande, version, validité, état, total                     Lignes et commande
+
+     QuoteLine                            Désignation, quantité, prix unitaire                        Devis
+
+     Order                                Devis accepté, état, date cible                             Historique
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                                   Page 10 of 16
+Infinall                                                                                   SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+     Entité                               Champs principaux                                     Relations
+
+     OrderStatusHistory                   Ancien état, nouvel état, auteur, date                Commande
+
+     SearchFeedback                       Requête identifiée, résultat, avis, version IA        Produit éventuel
+
+
+  Contraintes importantes :
+
+           Identifiants non séquentiels exposés aux clients.
+           Unicité du couple demande/version de devis.
+           Une commande au maximum par demande acceptée.
+           Archivage des produits utilisés dans des dossiers existants.
+           Dimensions positives et bornes plausibles configurables.
+
+
+
+  10. Contrats techniques essentiels
+
+  Endpoints indicatifs :
+
+           GET /api/products
+
+           GET /api/products/{id}
+
+           POST /api/search
+
+           POST /api/requests
+
+           GET /api/requests/{id}
+
+           POST /api/requests/{id}/messages
+
+           POST /api/requests/{id}/quotes
+
+           POST /api/quotes/{id}/accept
+
+           PATCH /api/orders/{id}/status
+
+           POST /api/search-feedback
+
+           GET /api/admin/ai-status
+
+  Contrat IA interne :
+
+  Entrée : texte de recherche, identifiants admissibles, nombre maximal de résultats.
+
+  Sortie : identifiants classés, scores, version du modèle, version de l’index et durée.
+
+  Délai d’attente .NET → IA : 3 secondes proposé. En cas d’échec, recherche textuelle de
+  secours et message discret indiquant le mode dégradé.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                             Page 11 of 16
+Infinall                                                                    SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  11. Sécurité et exigences non fonctionnelles
+
+  11.1. Sécurité
+           Autorisations vérifiées côté serveur pour chaque dossier.
+           Mots de passe gérés par Identity.
+           Cookies HttpOnly et Secure sous HTTPS.
+           Protection anti-CSRF sur les opérations modifiant les données.
+           Validation serveur de toutes les entrées.
+           Limitation du rythme des recherches et connexions.
+           Secrets exclus de Git.
+           Aucun port PostgreSQL ou MLflow exposé publiquement.
+           Messages rendus comme texte, sans HTML arbitraire.
+           Assets 3D préparés et validés par l’équipe, sans upload GLB public dans le MVP.
+
+  11.2. Protection des données
+  Le prototype utilise des comptes fictifs.
+
+  Avant tout pilote avec de vraies personnes : information des utilisateurs, minimisation des
+  données, durée de conservation et vérification des obligations marocaines applicables avec
+  l’encadrant ou un interlocuteur compétent.
+
+  11.3. Performance et accessibilité
+  Objectifs à mesurer :
+
+           API métier p95 inférieur à 500 ms, hors recherche IA, avec dix utilisateurs simulés en
+           local.
+           Modèle 3D de démonstration inférieur à 3 Mo.
+           Chargement 3D uniquement après action utilisateur.
+           Image de remplacement disponible.
+           Navigation clavier des formulaires.
+           Libellés explicites et erreurs compréhensibles.
+           Respect de la préférence de réduction des animations.
+           Fonctionnement des pages essentielles sans WebGL.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                              Page 12 of 16
+Infinall                                                                                         SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  12. Organisation de l’équipe
+
+     Membre              Responsabilité principale               Livrables                                Relecture croisée
+
+     A, toi              IA, évaluation et intégration           Service IA, index, métriques,            Sécurité et contrats
+                         technique                               scripts                                  API
+
+     B                   Backend et base                         Identity, règles métier, devis,          Données et
+                                                                 tests .NET                               évaluation IA
+
+     C                   Frontend et 3D                          Angular, parcours, assets,               Tests fonctionnels
+                                                                 tests E2E                                backend
+
+
+  Chaque membre participe à la documentation et à la recette.
+
+  Organisation :
+
+           Deux points de coordination de 20 minutes par semaine.
+           Démonstration intégrée chaque fin de semaine.
+           Branches courtes.
+           Une relecture avant fusion.
+           Définition des contrats avant développement parallèle.
+           Aucun membre ne reste seul responsable de la compréhension d’un module.
+
+
+
+  13. Planning sur 12 semaines
+
+     Semaine             Membre A                     Membre B                     Membre C                       Jalon
+
+     1                   Besoin et protocole          Règles métier                Entretiens et                  Périmètre validé
+                         IA                                                        parcours
+
+     2                   Baseline et contrat          Schéma et Identity           Maquettes et                   Architecture
+                         IA                                                        squelette                      validée
+
+     3                   Catalogue                    CRUD catalogue               Catalogue et                   Première tranche
+                         d’évaluation                                              filtres                        intégrée
+
+     4                   Embeddings et                Demandes                     Formulaire de                  Dépôt
+                         index                                                     demande                        fonctionnel
+
+     5                   Service IA                   Messages                     Recherche et                   Recherche
+                                                                                   résultats                      intégrée
+
+     6                   Évaluation                   Devis versionnés             Interface devis                Demande →
+                         comparative                                                                              devis
+
+     7                   MLflow et                    Acceptation                  Consultation 3D                Parcours
+                         versionnement                transactionnelle                                            principal
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                                   Page 13 of 16
+Infinall                                                                                        SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+     Semaine             Membre A                     Membre B                   Membre C                        Jalon
+
+     8                   Retour arrière IA            Commandes et historique    Suivi client                    MVP complet
+
+     9                   Mesures de latence           Sécurité et concurrence    Accessibilité et                Gel fonctionnel
+                                                                                 mobile
+
+     10                  Tests IA finaux              Tests intégration          Tests E2E                       Recette
+
+     11                  Scripts de                   Sauvegarde/restauration    Documentation UI                Version
+                         lancement                                                                               candidate
+
+     12                  Résultats et                 Corrections                Soutenance et                   Livraison
+                         démonstration                                           secours
+
+
+  Les semaines 9 à 12 ne sont pas une réserve pour ajouter des fonctions.
+
+
+
+  14. Plan de recette
+
+     Test        Scénario                                                       Résultat attendu
+
+     R01         Un client lit le dossier d’un autre                            Accès refusé
+
+     R02         Recherche en langage naturel                                   Classement évalué sur jeu gelé
+
+     R03         Arrêt du service IA                                            Recherche textuelle disponible
+
+     R04         Acceptation d’un devis expiré                                  Refus explicite
+
+     R05         Double clic ou requêtes simultanées d’acceptation              Une seule commande
+
+     R06         Modification après envoi                                       Nouvelle version conservée
+
+     R07         Transition de commande interdite                               Refus et état inchangé
+
+     R08         Modèle 3D introuvable                                          Image de remplacement visible
+
+     R09         Restauration de base                                           Dossiers et devis récupérés
+
+     R10         Redémarrage sans Internet                                      Application utilisable après préparation
+
+     R11         Retour au modèle IA précédent                                  Modèle et index cohérents
+
+     R12         Utilisation clavier                                            Parcours demande accessible
+
+
+  La livraison exige la réussite des tests métier et de sécurité. Les écarts de performance ou
+  d’IA doivent être mesurés, expliqués et arbitrés, jamais masqués.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                                  Page 14 of 16
+Infinall                                                                                     SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+  15. Risques et réponses
+
+     Risque                                           Conséquence            Réponse
+
+     Trop de fonctions                                Projet incomplet       Un atelier et trois catégories
+
+     Peu de données                                   IA peu convaincante    Baseline, annotations et limites explicites
+
+     3D chronophage                                   Retard frontend        Trois assets simples, pas de générateur
+                                                                             intégré
+
+     IA indisponible                                  Recherche bloquée      Repli textuel
+
+     Hébergement gratuit                              Démonstration          Déploiement local obligatoire
+     changeant                                        impossible
+
+     Dépendances GPU                                  Installation bloquée   CPU pour la recherche
+     incompatibles
+
+     Absence d’un membre                              Module inaccessible    Relectures et documentation
+
+     Modèle 3D trompeur                               Mauvaise               Mention « aperçu indicatif »
+                                                      compréhension
+
+
+
+
+  16. Livrables et soutenance
+
+  Livrables :
+
+   1. Code source frontend, backend et service IA.
+   2. Migrations et données de démonstration.
+   3. Diagrammes de cas d’utilisation, classes et déploiement.
+   4. Diagrammes de séquence pour recherche et acceptation d’un devis.
+   5. Documentation des endpoints.
+   6. Rapport d’évaluation IA et fiche du modèle.
+   7. Manuel utilisateur.
+   8. Guide d’installation et de restauration.
+   9. Guide 3D séparé.
+ 10. Procès-verbal de recette.
+ 11. Présentation et vidéo de secours enregistrée par l’équipe.
+
+  Démonstration proposée, huit minutes :
+
+           Problème et périmètre : 1 minute.
+           Recherche naturelle et 3D : 2 minutes.
+           Demande, devis, acceptation et suivi : 3 minutes.
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                               Page 15 of 16
+Infinall                                                                      SANAA — Cahier des charges fonctionnel et technique
+
+
+
+
+           Comparaison IA, versionnement et mode dégradé : 2 minutes.
+
+
+
+  17. Sources et validation
+
+  Sources principales :
+
+           [17]
+                  Ministère marocain, chiffres clés de l’artisanat, données de 2022.
+           [21]
+                  Angular, politique de versions et de support.
+           [5]
+                 .NET 10, notes officielles et durée du support LTS.
+           [31][32]
+                      Fiche et licence du modèle multilingue proposé.
+           [35][36]
+                      Blender, documentation et licence.
+           [40][41]
+                      model-viewer, FAQ et documentation.
+
+  Les fonctionnalités, charges et seuils de performance de ce document sont des propositions
+  de conception, pas des résultats déjà constatés.
+
+  Validation avant réalisation : encadrant, trois membres de l’équipe, périmètre, durée,
+  interprétation Angular moderne et acceptation du service Python interne.
+
+
+
+
+SANAA — Cahier des charges fonctionnel et technique                                                                Page 16 of 16
+
