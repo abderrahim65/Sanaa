@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: sanaa-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sanaa
+      POSTGRES_USER: sanaa
+      POSTGRES_PASSWORD: sanaa_dev
+      # Deterministic collation for reproducible ordering in the demo.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "5433:5432"
+    volumes:
+      - sanaa-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sanaa -d sanaa"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  sanaa-pgdata:
