@@ -3,6 +3,600 @@
     "id": "Q001",
     "text": "meuble peu encombrant pour poser une lampe",
     "paraphrase_group": "G001",
-    "split": null
+    "split": "dev"
+  },
+  {
+    "id": "Q002",
+    "text": "un support compact pour mettre une lampe au salon",
+    "paraphrase_group": "G001",
+    "split": "dev"
+  },
+  {
+    "id": "Q003",
+    "text": "je veux travailler sur mon ordinateur portable depuis le canapé",
+    "paraphrase_group": "G002",
+    "split": "validation"
+  },
+  {
+    "id": "Q004",
+    "text": "une tablette qui s’avance au-dessus du sofa",
+    "paraphrase_group": "G002",
+    "split": "validation"
+  },
+  {
+    "id": "Q005",
+    "text": "un meuble près du lit avec un compartiment fermé",
+    "paraphrase_group": "G003",
+    "split": "test"
+  },
+  {
+    "id": "Q006",
+    "text": "table de nuit où cacher mes affaires",
+    "paraphrase_group": "G003",
+    "split": "test"
+  },
+  {
+    "id": "Q007",
+    "text": "ma chambre est minuscule, je veux un chevet qui ne touche pas le sol",
+    "paraphrase_group": "G004",
+    "split": "dev"
+  },
+  {
+    "id": "Q008",
+    "text": "des surfaces en plus seulement quand j’ai de la visite",
+    "paraphrase_group": "G005",
+    "split": "validation"
+  },
+  {
+    "id": "Q009",
+    "text": "deux petites tables qu’on range l’une dans l’autre",
+    "paraphrase_group": "G005",
+    "split": "validation"
+  },
+  {
+    "id": "Q010",
+    "text": "un meuble très fin dans mon couloir pour déposer mon trousseau",
+    "paraphrase_group": "G006",
+    "split": "validation"
+  },
+  {
+    "id": "Q011",
+    "text": "quelque chose à l’entrée pour le courrier, sans gêner le passage",
+    "paraphrase_group": "G006",
+    "split": "validation"
+  },
+  {
+    "id": "Q012",
+    "text": "une table basse que je pourrai teindre moi-même",
+    "paraphrase_group": "G007",
+    "split": "dev"
+  },
+  {
+    "id": "Q013",
+    "text": "un support élancé pour mettre ma fougère en valeur",
+    "paraphrase_group": "G008",
+    "split": "test"
+  },
+  {
+    "id": "Q014",
+    "text": "surélever un vase dans un coin",
+    "paraphrase_group": "G008",
+    "split": "test"
+  },
+  {
+    "id": "Q015",
+    "text": "une petite table qu’on replie et qu’on cache",
+    "paraphrase_group": "G009",
+    "split": "dev"
+  },
+  {
+    "id": "Q016",
+    "text": "garder mes magazines à côté du fauteuil",
+    "paraphrase_group": "G010",
+    "split": "dev"
+  },
+  {
+    "id": "Q017",
+    "text": "une place pour le journal près du canapé",
+    "paraphrase_group": "G010",
+    "split": "dev"
+  },
+  {
+    "id": "Q018",
+    "text": "de quoi apporter le thé aux invités puis enlever le dessus",
+    "paraphrase_group": "G011",
+    "split": "validation"
+  },
+  {
+    "id": "Q019",
+    "text": "une table qui sert aussi à ranger les couvertures",
+    "paraphrase_group": "G012",
+    "split": "dev"
+  },
+  {
+    "id": "Q020",
+    "text": "un coffre qui fait aussi office de table",
+    "paraphrase_group": "G012",
+    "split": "dev"
+  },
+  {
+    "id": "Q021",
+    "text": "une grande table ronde pour recevoir à la marocaine",
+    "paraphrase_group": "G013",
+    "split": "dev"
+  },
+  {
+    "id": "Q022",
+    "text": "une petite desserte facile à déplacer d’une pièce à l’autre",
+    "paraphrase_group": "G014",
+    "split": "dev"
+  },
+  {
+    "id": "Q023",
+    "text": "un meuble à caser entre deux banquettes dans l’angle",
+    "paraphrase_group": "G015",
+    "split": "dev"
+  },
+  {
+    "id": "Q024",
+    "text": "prendre mon petit-déjeuner sans sortir du lit",
+    "paraphrase_group": "G016",
+    "split": "dev"
+  },
+  {
+    "id": "Q025",
+    "text": "un cube massif qui peut servir à tout",
+    "paraphrase_group": "G017",
+    "split": "test"
+  },
+  {
+    "id": "Q026",
+    "text": "petit meuble en noyer avec de la place pour mes livres",
+    "paraphrase_group": "G018",
+    "split": "validation"
+  },
+  {
+    "id": "Q027",
+    "text": "un chevet blanc avec tiroir",
+    "paraphrase_group": "G019",
+    "split": "dev"
+  },
+  {
+    "id": "Q028",
+    "text": "une table ronde pas trop large à côté d’un fauteuil",
+    "paraphrase_group": "G020",
+    "split": "dev"
+  },
+  {
+    "id": "Q029",
+    "text": "table de salon en chêne avec deux niveaux",
+    "paraphrase_group": "G021",
+    "split": "test"
+  },
+  {
+    "id": "Q030",
+    "text": "petite table en cèdre pour la décoration",
+    "paraphrase_group": "G022",
+    "split": "test"
+  },
+  {
+    "id": "Q031",
+    "text": "table d’appoint en bois clair pour un studio",
+    "paraphrase_group": "G023",
+    "split": "dev"
+  },
+  {
+    "id": "Q032",
+    "text": "une table carrée et basse en pin",
+    "paraphrase_group": "G024",
+    "split": "dev"
+  },
+  {
+    "id": "Q033",
+    "text": "poser ma tasse et mes télécommandes près de moi",
+    "paraphrase_group": "G025",
+    "split": "dev"
+  },
+  {
+    "id": "Q034",
+    "text": "une table haute et étroite derrière le canapé",
+    "paraphrase_group": "G026",
+    "split": "test"
+  },
+  {
+    "id": "Q035",
+    "text": "une petite table peinte en gris",
+    "paraphrase_group": "G027",
+    "split": "dev"
+  },
+  {
+    "id": "Q036",
+    "text": "quelques romans au-dessus du lit, rien de massif",
+    "paraphrase_group": "G028",
+    "split": "dev"
+  },
+  {
+    "id": "Q037",
+    "text": "une simple planche au mur pour trois bouquins",
+    "paraphrase_group": "G028",
+    "split": "dev"
+  },
+  {
+    "id": "Q038",
+    "text": "une très longue tablette au-dessus de mon bureau",
+    "paraphrase_group": "G029",
+    "split": "dev"
+  },
+  {
+    "id": "Q039",
+    "text": "un rayon mural de plus d’un mètre",
+    "paraphrase_group": "G029",
+    "split": "dev"
+  },
+  {
+    "id": "Q040",
+    "text": "des carrés à disposer comme je veux sur le mur",
+    "paraphrase_group": "G030",
+    "split": "dev"
+  },
+  {
+    "id": "Q041",
+    "text": "une déco murale modulable à plusieurs pièces",
+    "paraphrase_group": "G030",
+    "split": "dev"
+  },
+  {
+    "id": "Q042",
+    "text": "exploiter un angle vide de la pièce",
+    "paraphrase_group": "G031",
+    "split": "dev"
+  },
+  {
+    "id": "Q043",
+    "text": "un meuble à étages pour un recoin inutilisé",
+    "paraphrase_group": "G031",
+    "split": "dev"
+  },
+  {
+    "id": "Q044",
+    "text": "des livres à la portée de mon enfant",
+    "paraphrase_group": "G032",
+    "split": "dev"
+  },
+  {
+    "id": "Q045",
+    "text": "un coin lecture pour les petits",
+    "paraphrase_group": "G032",
+    "split": "dev"
+  },
+  {
+    "id": "Q046",
+    "text": "un grand meuble pour beaucoup de classeurs",
+    "paraphrase_group": "G033",
+    "split": "test"
+  },
+  {
+    "id": "Q047",
+    "text": "une bibliothèque qui monte presque au plafond",
+    "paraphrase_group": "G033",
+    "split": "test"
+  },
+  {
+    "id": "Q048",
+    "text": "des tablettes appuyées contre le mur, penchées",
+    "paraphrase_group": "G034",
+    "split": "dev"
+  },
+  {
+    "id": "Q049",
+    "text": "ranger les serviettes dans une toute petite salle de bain",
+    "paraphrase_group": "G035",
+    "split": "dev"
+  },
+  {
+    "id": "Q050",
+    "text": "une colonne qui résiste à l’humidité",
+    "paraphrase_group": "G035",
+    "split": "dev"
+  },
+  {
+    "id": "Q051",
+    "text": "ordonner mes pots de cumin et de paprika",
+    "paraphrase_group": "G036",
+    "split": "dev"
+  },
+  {
+    "id": "Q052",
+    "text": "mes baskets traînent partout devant la porte",
+    "paraphrase_group": "G037",
+    "split": "test"
+  },
+  {
+    "id": "Q053",
+    "text": "accrocher les manteaux et poser un objet au-dessus",
+    "paraphrase_group": "G038",
+    "split": "dev"
+  },
+  {
+    "id": "Q054",
+    "text": "installer plusieurs pots de fleurs près de la fenêtre",
+    "paraphrase_group": "G039",
+    "split": "validation"
+  },
+  {
+    "id": "Q055",
+    "text": "des gradins pour mes plantes d’intérieur",
+    "paraphrase_group": "G039",
+    "split": "validation"
+  },
+  {
+    "id": "Q056",
+    "text": "un rangement suspendu au style bohème",
+    "paraphrase_group": "G040",
+    "split": "test"
+  },
+  {
+    "id": "Q057",
+    "text": "séparer mon studio en deux tout en rangeant",
+    "paraphrase_group": "G041",
+    "split": "dev"
+  },
+  {
+    "id": "Q058",
+    "text": "placer mon écran plus haut et glisser le clavier dessous",
+    "paraphrase_group": "G042",
+    "split": "dev"
+  },
+  {
+    "id": "Q059",
+    "text": "exposer ma collection de figurines",
+    "paraphrase_group": "G043",
+    "split": "validation"
+  },
+  {
+    "id": "Q060",
+    "text": "cacher des petites choses dans un meuble accroché au mur",
+    "paraphrase_group": "G044",
+    "split": "dev"
+  },
+  {
+    "id": "Q061",
+    "text": "un meuble original aux formes irrégulières pour la déco",
+    "paraphrase_group": "G045",
+    "split": "dev"
+  },
+  {
+    "id": "Q062",
+    "text": "un meuble où glisser des paniers",
+    "paraphrase_group": "G046",
+    "split": "test"
+  },
+  {
+    "id": "Q063",
+    "text": "une étagère en pin à fixer sans occuper le sol",
+    "paraphrase_group": "G047",
+    "split": "dev"
+  },
+  {
+    "id": "Q064",
+    "text": "un petit rangement mural en hêtre pour la cuisine",
+    "paraphrase_group": "G048",
+    "split": "dev"
+  },
+  {
+    "id": "Q065",
+    "text": "un module géométrique décoratif à six côtés",
+    "paraphrase_group": "G049",
+    "split": "test"
+  },
+  {
+    "id": "Q066",
+    "text": "une étagère en chêne pour l’entrée",
+    "paraphrase_group": "G050",
+    "split": "validation"
+  },
+  {
+    "id": "Q067",
+    "text": "une bibliothèque basse sous la fenêtre",
+    "paraphrase_group": "G051",
+    "split": "test"
+  },
+  {
+    "id": "Q068",
+    "text": "un rangement en noyer qui met en valeur mes souvenirs",
+    "paraphrase_group": "G052",
+    "split": "dev"
+  },
+  {
+    "id": "Q069",
+    "text": "un meuble en cèdre à plusieurs niveaux",
+    "paraphrase_group": "G053",
+    "split": "validation"
+  },
+  {
+    "id": "Q070",
+    "text": "m’asseoir au bar de la cuisine",
+    "paraphrase_group": "G054",
+    "split": "dev"
+  },
+  {
+    "id": "Q071",
+    "text": "une chaise haute sans dossier avec appui pour les pieds",
+    "paraphrase_group": "G054",
+    "split": "dev"
+  },
+  {
+    "id": "Q072",
+    "text": "un siège de hauteur moyenne pour l’îlot central",
+    "paraphrase_group": "G055",
+    "split": "dev"
+  },
+  {
+    "id": "Q073",
+    "text": "m’installer devant un plan de travail surélevé",
+    "paraphrase_group": "G055",
+    "split": "dev"
+  },
+  {
+    "id": "Q074",
+    "text": "des sièges en plus qu’on met les uns sur les autres",
+    "paraphrase_group": "G056",
+    "split": "validation"
+  },
+  {
+    "id": "Q075",
+    "text": "gagner de la place après le repas avec les assises",
+    "paraphrase_group": "G056",
+    "split": "validation"
+  },
+  {
+    "id": "Q076",
+    "text": "un siège qu’on aplatit et qu’on glisse dans le placard",
+    "paraphrase_group": "G057",
+    "split": "validation"
+  },
+  {
+    "id": "Q077",
+    "text": "attraper les valises en haut de l’armoire",
+    "paraphrase_group": "G058",
+    "split": "dev"
+  },
+  {
+    "id": "Q078",
+    "text": "un escabeau qui sert aussi à s’asseoir",
+    "paraphrase_group": "G058",
+    "split": "dev"
+  },
+  {
+    "id": "Q079",
+    "text": "une petite assise pour mon fils de trois ans",
+    "paraphrase_group": "G059",
+    "split": "dev"
+  },
+  {
+    "id": "Q080",
+    "text": "un siège sans coins pointus pour la chambre des petits",
+    "paraphrase_group": "G059",
+    "split": "dev"
+  },
+  {
+    "id": "Q081",
+    "text": "une assise qui cache les pantoufles",
+    "paraphrase_group": "G060",
+    "split": "dev"
+  },
+  {
+    "id": "Q082",
+    "text": "un siège élégant inspiré de la tradition",
+    "paraphrase_group": "G061",
+    "split": "dev"
+  },
+  {
+    "id": "Q083",
+    "text": "de quoi m’asseoir sous la douche",
+    "paraphrase_group": "G062",
+    "split": "dev"
+  },
+  {
+    "id": "Q084",
+    "text": "une assise rustique comme un tronc d’arbre",
+    "paraphrase_group": "G063",
+    "split": "dev"
+  },
+  {
+    "id": "Q085",
+    "text": "un siège dont on change la hauteur",
+    "paraphrase_group": "G064",
+    "split": "dev"
+  },
+  {
+    "id": "Q086",
+    "text": "de la place pour deux au pied du lit",
+    "paraphrase_group": "G065",
+    "split": "dev"
+  },
+  {
+    "id": "Q087",
+    "text": "un siège avec un endroit pour poser mon sac",
+    "paraphrase_group": "G066",
+    "split": "validation"
+  },
+  {
+    "id": "Q088",
+    "text": "surélever mes jambes quand je suis dans le fauteuil",
+    "paraphrase_group": "G067",
+    "split": "dev"
+  },
+  {
+    "id": "Q089",
+    "text": "un siège solide et sans finition pour mon garage",
+    "paraphrase_group": "G068",
+    "split": "test"
+  },
+  {
+    "id": "Q090",
+    "text": "une assise robuste pour bricoler à l’établi",
+    "paraphrase_group": "G068",
+    "split": "test"
+  },
+  {
+    "id": "Q091",
+    "text": "une touche de couleur qui sert aussi à s’asseoir",
+    "paraphrase_group": "G069",
+    "split": "dev"
+  },
+  {
+    "id": "Q092",
+    "text": "une assise aux pieds croisés",
+    "paraphrase_group": "G070",
+    "split": "validation"
+  },
+  {
+    "id": "Q093",
+    "text": "un petit siège qu’on transporte d’une seule main",
+    "paraphrase_group": "G071",
+    "split": "dev"
+  },
+  {
+    "id": "Q094",
+    "text": "quelque chose qui ne boite pas sur un sol irrégulier",
+    "paraphrase_group": "G072",
+    "split": "validation"
+  },
+  {
+    "id": "Q095",
+    "text": "un tabouret en pin tout simple",
+    "paraphrase_group": "G073",
+    "split": "test"
+  },
+  {
+    "id": "Q096",
+    "text": "un tabouret haut en hêtre",
+    "paraphrase_group": "G074",
+    "split": "test"
+  },
+  {
+    "id": "Q097",
+    "text": "une assise ronde à trois pieds",
+    "paraphrase_group": "G075",
+    "split": "dev"
+  },
+  {
+    "id": "Q098",
+    "text": "un banc court en chêne pour l’entrée",
+    "paraphrase_group": "G076",
+    "split": "validation"
+  },
+  {
+    "id": "Q099",
+    "text": "un tabouret en cèdre",
+    "paraphrase_group": "G077",
+    "split": "dev"
+  },
+  {
+    "id": "Q100",
+    "text": "un tabouret en noyer",
+    "paraphrase_group": "G078",
+    "split": "test"
   }
 ]
