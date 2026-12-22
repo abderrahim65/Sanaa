@@ -13,5 +13,890 @@
       "height": 45
     },
     "is_fictional": true
+  },
+  {
+    "id": "26919a9c-122a-4292-bf0a-73fda24ac245",
+    "code": "TAB-002",
+    "name": "Table ronde trépied",
+    "category": "side_table",
+    "description": "Table à plateau rond posée sur trois pieds inclinés, facile à glisser près d’un fauteuil.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 45,
+      "depth": 45,
+      "height": 50
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "472fa9d6-8661-4525-b958-e8d2ddea6800",
+    "code": "TAB-003",
+    "name": "Bout de canapé en C",
+    "category": "side_table",
+    "description": "Plateau déporté dont la base passe sous le canapé, pratique pour poser un ordinateur ou une tasse.",
+    "material": "contreplaqué",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 30,
+      "height": 62
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "3fd8d05b-98c2-4530-ab62-ced8fdfcb2be",
+    "code": "TAB-004",
+    "name": "Table de chevet à tiroir",
+    "category": "side_table",
+    "description": "Chevet peint en blanc avec un tiroir pour ranger lunettes, livres et chargeurs près du lit.",
+    "material": "pin",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 35,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "cbea5acc-53ed-4d08-8ff8-af999d610e73",
+    "code": "TAB-005",
+    "name": "Table d’appoint à deux plateaux",
+    "category": "side_table",
+    "description": "Un plateau supérieur et une tablette basse pour garder magazines et télécommandes à portée de main.",
+    "material": "chêne",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 40,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "6a3ad7ab-319f-45a9-ace0-f05bd9d6b9a2",
+    "code": "TAB-006",
+    "name": "Table gigogne duo",
+    "category": "side_table",
+    "description": "Deux tables de tailles différentes qui s’emboîtent ; la petite se sort quand des invités arrivent.",
+    "material": "noyer",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 55,
+      "depth": 40,
+      "height": 50
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "39abaef5-5fb7-410a-94a9-5786fff3442e",
+    "code": "TAB-007",
+    "name": "Table console étroite",
+    "category": "side_table",
+    "description": "Table haute et peu profonde à placer dans une entrée ou un couloir pour les clés et le courrier.",
+    "material": "chêne",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 90,
+      "depth": 25,
+      "height": 75
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "50425478-148c-4a11-8270-96c8d4e3e34d",
+    "code": "TAB-008",
+    "name": "Table basse carrée",
+    "category": "side_table",
+    "description": "Table basse au plateau carré, en bois brut que le client peut teindre lui-même.",
+    "material": "pin",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 60,
+      "height": 35
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "a4f662a4-3034-4d1c-92cd-b6aa0ca03e23",
+    "code": "TAB-009",
+    "name": "Guéridon haut pour plante",
+    "category": "side_table",
+    "description": "Petit guéridon élancé qui met en valeur une plante ou un vase dans un coin de pièce.",
+    "material": "cèdre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 30,
+      "depth": 30,
+      "height": 70
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "bdd372a0-5894-4e8e-a9e2-4936ea1ca3f1",
+    "code": "TAB-010",
+    "name": "Table pliante d’appoint",
+    "category": "side_table",
+    "description": "Table à piètement pliant, à ranger à plat derrière un meuble quand elle ne sert pas.",
+    "material": "hêtre",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 40,
+      "height": 52
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "f233848c-b352-46fc-a891-348bdda07179",
+    "code": "TAB-011",
+    "name": "Chevet mural flottant",
+    "category": "side_table",
+    "description": "Caisson fixé au mur avec une niche ouverte, pour libérer le sol à côté du lit.",
+    "material": "chêne",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 35,
+      "depth": 30,
+      "height": 20
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "acf9af0a-52fb-4ee6-9e33-8663e8351091",
+    "code": "TAB-012",
+    "name": "Table porte-revues",
+    "category": "side_table",
+    "description": "Plateau supérieur et fente en V pour glisser journaux et revues à côté du canapé.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 45,
+      "depth": 35,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "861ad87c-1135-41c8-a7d8-8ea27c311013",
+    "code": "TAB-013",
+    "name": "Table plateau amovible",
+    "category": "side_table",
+    "description": "Le dessus à rebords se soulève et sert de plateau pour apporter le thé.",
+    "material": "noyer",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 35,
+      "height": 48
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "eedcd11c-3c26-4e34-a6af-d7c2b2d7fe3d",
+    "code": "TAB-014",
+    "name": "Table coffre carrée",
+    "category": "side_table",
+    "description": "Plateau relevable donnant accès à un coffre intérieur pour ranger plaids ou jouets.",
+    "material": "pin",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 45,
+      "depth": 45,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "d70ac41e-4a11-44f5-95d0-0e729ef34cec",
+    "code": "TAB-015",
+    "name": "Table ronde basse marocaine",
+    "category": "side_table",
+    "description": "Grande table ronde et basse pour servir le thé dans un salon traditionnel.",
+    "material": "cèdre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 70,
+      "depth": 70,
+      "height": 30
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "7870757b-a0c2-4610-bc92-07ea40eb3568",
+    "code": "TAB-016",
+    "name": "Table roulante d’appoint",
+    "category": "side_table",
+    "description": "Petite table peinte en gris montée sur roulettes, avec une tablette inférieure.",
+    "material": "contreplaqué",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 55,
+      "depth": 40,
+      "height": 60
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "d2c22871-2f72-4aae-9435-a054ec1dc2c0",
+    "code": "TAB-017",
+    "name": "Table d’angle triangulaire",
+    "category": "side_table",
+    "description": "Plateau triangulaire qui s’encastre dans l’angle entre deux banquettes.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 50,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "db730c61-9d11-4f33-b103-f426e88f4c7d",
+    "code": "TAB-018",
+    "name": "Table bloc en chêne massif",
+    "category": "side_table",
+    "description": "Cube massif aux lignes simples, utilisable comme support de lampe ou assise occasionnelle.",
+    "material": "chêne",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 35,
+      "depth": 35,
+      "height": 42
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "36664577-0484-4fc7-aca4-3238ef54f088",
+    "code": "TAB-019",
+    "name": "Table de lit sur pieds",
+    "category": "side_table",
+    "description": "Petit plateau à pieds courts pour prendre le petit-déjeuner ou travailler au lit.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 35,
+      "height": 25
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "48743614-7f5b-4172-9332-0ef32662d576",
+    "code": "TAB-020",
+    "name": "Table à casier latéral",
+    "category": "side_table",
+    "description": "Plateau avec un casier ouvert sur le côté pour ranger des livres debout.",
+    "material": "noyer",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 55,
+      "depth": 35,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "587d5794-a90f-433e-991e-1fc54705955a",
+    "code": "ETA-001",
+    "name": "Étagère murale simple",
+    "category": "shelf",
+    "description": "Une planche fixée au mur avec supports discrets, pour quelques livres ou objets décoratifs.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 20,
+      "height": 4
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "cf541c64-e38d-43bb-8a8d-39cd9dba347f",
+    "code": "ETA-002",
+    "name": "Étagère murale longue",
+    "category": "shelf",
+    "description": "Longue tablette murale à installer au-dessus d’un bureau ou d’un canapé.",
+    "material": "chêne",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 120,
+      "depth": 22,
+      "height": 4
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "0d33c100-a7bb-4965-8240-b55277fd0b7b",
+    "code": "ETA-003",
+    "name": "Lot de trois cubes muraux",
+    "category": "shelf",
+    "description": "Trois casiers carrés peints en blanc à disposer librement sur le mur.",
+    "material": "contreplaqué",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 30,
+      "depth": 20,
+      "height": 30
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "d0fafd79-5026-45d2-bc05-46aa4720b268",
+    "code": "ETA-004",
+    "name": "Étagère d’angle cinq niveaux",
+    "category": "shelf",
+    "description": "Meuble en quart de cercle qui exploite un coin perdu avec cinq tablettes.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 35,
+      "depth": 35,
+      "height": 150
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "0536b28d-0d53-4f0a-8c57-1c8e7e0f4943",
+    "code": "ETA-005",
+    "name": "Bibliothèque basse",
+    "category": "shelf",
+    "description": "Deux rangées de casiers à hauteur d’enfant pour livres et boîtes de rangement.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 100,
+      "depth": 30,
+      "height": 80
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "3d1edea1-b92b-4a02-aaf7-a159604d4b62",
+    "code": "ETA-006",
+    "name": "Bibliothèque haute cinq tablettes",
+    "category": "shelf",
+    "description": "Grande bibliothèque ouverte pour une collection de livres et de classeurs.",
+    "material": "chêne",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 80,
+      "depth": 30,
+      "height": 180
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "4587a847-5dfe-47fc-978b-de240c40e728",
+    "code": "ETA-007",
+    "name": "Étagère échelle",
+    "category": "shelf",
+    "description": "Structure inclinée contre le mur, avec des tablettes de plus en plus profondes vers le bas.",
+    "material": "pin",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 35,
+      "height": 170
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "831e72f8-773b-456d-98ee-75019a3950a4",
+    "code": "ETA-008",
+    "name": "Étagère étroite de salle de bain",
+    "category": "shelf",
+    "description": "Colonne fine en cèdre pour serviettes et flacons dans un petit espace humide.",
+    "material": "cèdre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 30,
+      "depth": 25,
+      "height": 120
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "3c8b618e-cea2-441e-8f51-5de2e1b6256b",
+    "code": "ETA-009",
+    "name": "Étagère à épices",
+    "category": "shelf",
+    "description": "Petit rangement mural à rebords pour aligner les bocaux dans la cuisine.",
+    "material": "hêtre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 10,
+      "height": 50
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "917d120d-a726-44c5-9b6d-4b97de823415",
+    "code": "ETA-010",
+    "name": "Étagère à chaussures",
+    "category": "shelf",
+    "description": "Trois niveaux à claire-voie pour ranger les chaussures dans l’entrée.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 80,
+      "depth": 30,
+      "height": 50
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "07794ec5-56c2-4d79-9917-34a8923b3100",
+    "code": "ETA-011",
+    "name": "Étagère d’entrée avec patères",
+    "category": "shelf",
+    "description": "Tablette murale munie de crochets pour suspendre vestes et clés.",
+    "material": "chêne",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 70,
+      "depth": 18,
+      "height": 25
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "bb25aef7-6491-44ff-8992-3838b1b09bea",
+    "code": "ETA-012",
+    "name": "Étagère pour plantes en gradins",
+    "category": "shelf",
+    "description": "Tablettes décalées qui laissent la lumière atteindre chaque pot près d’une fenêtre.",
+    "material": "cèdre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 70,
+      "depth": 40,
+      "height": 80
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "ddb79b21-4520-48ce-a1ea-287aff710226",
+    "code": "ETA-013",
+    "name": "Étagère suspendue à cordes",
+    "category": "shelf",
+    "description": "Deux planches brutes reliées par des cordes et accrochées à un seul point.",
+    "material": "pin",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 15,
+      "height": 60
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "f025ed11-35e2-4fa0-9eb8-157e17842dbb",
+    "code": "ETA-014",
+    "name": "Étagère nid d’abeille",
+    "category": "shelf",
+    "description": "Module hexagonal décoratif à combiner pour composer un motif mural.",
+    "material": "contreplaqué",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 12,
+      "height": 35
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "4b3dc37c-58c1-4418-ae17-02d3e3127a26",
+    "code": "ETA-015",
+    "name": "Meuble à casiers carrés",
+    "category": "shelf",
+    "description": "Neuf cases peintes pouvant recevoir des paniers ; sert aussi à séparer deux espaces.",
+    "material": "contreplaqué",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 110,
+      "depth": 35,
+      "height": 110
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "2ecebdeb-a5f2-4978-8592-6fa16141a9cc",
+    "code": "ETA-016",
+    "name": "Étagère murale pour enfant",
+    "category": "shelf",
+    "description": "Présentoir peint à rebord qui montre les couvertures des albums de face.",
+    "material": "hêtre",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 12,
+      "height": 30
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "ecf139f2-9933-4be5-a9c4-8eff3b92bdea",
+    "code": "ETA-017",
+    "name": "Étagère de bureau surélevée",
+    "category": "shelf",
+    "description": "Rehausse à poser sur un bureau pour placer l’écran et glisser le clavier dessous.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 90,
+      "depth": 25,
+      "height": 20
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "9909adbe-3013-4a4a-8e1f-2259ab7c0475",
+    "code": "ETA-018",
+    "name": "Étagère asymétrique design",
+    "category": "shelf",
+    "description": "Lignes décalées et compartiments de tailles variées pour exposer des objets.",
+    "material": "noyer",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 90,
+      "depth": 25,
+      "height": 100
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "386d3a51-3bed-4186-8c68-280dfde9047e",
+    "code": "ETA-019",
+    "name": "Étagère à tiroirs muraux",
+    "category": "shelf",
+    "description": "Tablette murale avec deux petits tiroirs pour cacher les menus objets.",
+    "material": "chêne",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 80,
+      "depth": 22,
+      "height": 15
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "b1b9cabc-da36-4ac1-9b24-512e4ffd2b8e",
+    "code": "ETA-020",
+    "name": "Vitrine murale ouverte",
+    "category": "shelf",
+    "description": "Cadre compartimenté peu profond pour présenter une collection de miniatures.",
+    "material": "noyer",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 50,
+      "depth": 10,
+      "height": 40
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "c687f0b3-7bf9-413d-b0ca-9ead28ee0bb7",
+    "code": "TBR-001",
+    "name": "Tabouret bas classique",
+    "category": "stool",
+    "description": "Assise carrée et quatre pieds droits, pour s’asseoir ou dépanner autour de la table.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 35,
+      "depth": 35,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "e300b211-18d1-4511-aec1-f94e981e7c67",
+    "code": "TBR-002",
+    "name": "Tabouret haut de bar",
+    "category": "stool",
+    "description": "Tabouret haut avec repose-pieds, adapté à un comptoir de cuisine.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 38,
+      "depth": 38,
+      "height": 75
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "0e869ec2-005c-4f34-a869-fba74cf34eb1",
+    "code": "TBR-003",
+    "name": "Tabouret de comptoir",
+    "category": "stool",
+    "description": "Assise à mi-hauteur avec barre d’appui pour un îlot ou un plan de travail.",
+    "material": "chêne",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 36,
+      "depth": 36,
+      "height": 65
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "e8231a62-cbf0-40a3-8066-6b82d61a887a",
+    "code": "TBR-004",
+    "name": "Tabouret trépied rond",
+    "category": "stool",
+    "description": "Trois pieds et une assise ronde, stable sur un sol irrégulier.",
+    "material": "chêne",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 32,
+      "depth": 32,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "bf66d41b-d0be-4b1b-8565-0027219975c5",
+    "code": "TBR-005",
+    "name": "Tabouret empilable",
+    "category": "stool",
+    "description": "Modèle léger qui s’empile pour gagner de la place après les repas.",
+    "material": "contreplaqué",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 35,
+      "depth": 35,
+      "height": 44
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "3197b663-cb4d-44f7-ad3a-dad513683b9c",
+    "code": "TBR-006",
+    "name": "Tabouret pliant",
+    "category": "stool",
+    "description": "Se replie à plat pour être rangé dans un placard ou emporté.",
+    "material": "hêtre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 30,
+      "height": 46
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "453a06f3-d865-4b89-8c2b-22a0847867cf",
+    "code": "TBR-007",
+    "name": "Marchepied deux marches",
+    "category": "stool",
+    "description": "Deux marches larges pour atteindre les placards hauts, utilisable aussi comme siège.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 40,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "f088441a-bca2-423b-9fb5-f6683a1476f9",
+    "code": "TBR-008",
+    "name": "Petit tabouret enfant",
+    "category": "stool",
+    "description": "Tabouret peint aux angles arrondis, à la taille d’un jeune enfant.",
+    "material": "pin",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 28,
+      "depth": 28,
+      "height": 28
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "4b2eefab-2d8b-42b6-9428-974bfdb12681",
+    "code": "TBR-009",
+    "name": "Tabouret coffre",
+    "category": "stool",
+    "description": "Assise qui se soulève et découvre un rangement pour chaussons ou jouets.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 40,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "ff713ef7-350b-45ce-bc3d-15e659b804d9",
+    "code": "TBR-010",
+    "name": "Tabouret à assise incurvée",
+    "category": "stool",
+    "description": "Assise creusée et élégante, inspirée des tabourets traditionnels.",
+    "material": "noyer",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 45,
+      "depth": 30,
+      "height": 46
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "854f26c4-de3a-4439-9358-048f59424ab6",
+    "code": "TBR-011",
+    "name": "Tabouret en cèdre pour salle de bain",
+    "category": "stool",
+    "description": "Assise à lattes qui laisse s’écouler l’eau, près de la douche.",
+    "material": "cèdre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 40,
+      "depth": 28,
+      "height": 40
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "0605c82b-44f9-4394-8963-f0d6a4ac2a90",
+    "code": "TBR-012",
+    "name": "Tabouret rondin",
+    "category": "stool",
+    "description": "Bloc cylindrique brut servant de siège rustique ou de porte-plante.",
+    "material": "cèdre",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 30,
+      "depth": 30,
+      "height": 40
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "e64fed39-1e25-431c-9f12-1f2fcc5b500f",
+    "code": "TBR-013",
+    "name": "Tabouret de piano réglable",
+    "category": "stool",
+    "description": "Assise ronde qui tourne sur une vis en bois pour ajuster la hauteur.",
+    "material": "noyer",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 34,
+      "depth": 34,
+      "height": 50
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "8cdcff17-6e7c-4e12-aa0a-aff57489efbd",
+    "code": "TBR-014",
+    "name": "Tabouret banc double",
+    "category": "stool",
+    "description": "Banc court à deux places pour le bout du lit ou l’entrée.",
+    "material": "chêne",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 80,
+      "depth": 30,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "fb63067b-6625-477a-9a19-3d297d7c9ec0",
+    "code": "TBR-015",
+    "name": "Tabouret avec tablette",
+    "category": "stool",
+    "description": "Tablette sous l’assise pour poser un livre ou un sac.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 38,
+      "depth": 38,
+      "height": 48
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "ea93add1-34bb-4c5f-ba1c-27929ae248fe",
+    "code": "TBR-016",
+    "name": "Repose-pieds bas",
+    "category": "stool",
+    "description": "Petit support incliné à placer devant un fauteuil ou sous un bureau.",
+    "material": "hêtre",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 45,
+      "depth": 30,
+      "height": 25
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "fa50f620-d0cf-451f-bdf7-d4aa4cedb265",
+    "code": "TBR-017",
+    "name": "Tabouret d’atelier",
+    "category": "stool",
+    "description": "Siège robuste d’aspect brut avec traverses, pour bricoler à l’établi.",
+    "material": "pin",
+    "finish": "brut",
+    "dimensions_cm": {
+      "width": 33,
+      "depth": 33,
+      "height": 55
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "92cc7cbd-bddc-48fb-b2fb-8409606278f9",
+    "code": "TBR-018",
+    "name": "Tabouret peint à assise ronde",
+    "category": "stool",
+    "description": "Assise ronde et pieds coniques, peint dans une couleur vive pour décorer.",
+    "material": "contreplaqué",
+    "finish": "peint",
+    "dimensions_cm": {
+      "width": 33,
+      "depth": 33,
+      "height": 45
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "9dca730c-6646-47e8-88fc-db542f14e8ee",
+    "code": "TBR-019",
+    "name": "Tabouret en X",
+    "category": "stool",
+    "description": "Deux cadres croisés qui forment un piètement graphique sous une assise plate.",
+    "material": "chêne",
+    "finish": "huilé",
+    "dimensions_cm": {
+      "width": 42,
+      "depth": 32,
+      "height": 48
+    },
+    "is_fictional": true
+  },
+  {
+    "id": "fdd557be-309c-4db3-ad31-e22df87fbe4b",
+    "code": "TBR-020",
+    "name": "Tabouret de cuisine à poignée",
+    "category": "stool",
+    "description": "Une découpe dans l’assise permet de le déplacer d’une seule main.",
+    "material": "hêtre",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 34,
+      "depth": 28,
+      "height": 45
+    },
+    "is_fictional": true
   }
 ]
