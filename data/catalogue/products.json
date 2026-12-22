@@ -1,0 +1,17 @@
+[
+  {
+    "id": "3f2b8c1a-9d4e-4a7b-8c2f-1e5a6b7c8d90",
+    "code": "TAB-001",
+    "name": "Table d’appoint compacte",
+    "category": "side_table",
+    "description": "Petite table en bois clair pour un salon étroit, avec un plateau rectangulaire et quatre pieds droits.",
+    "material": "pin",
+    "finish": "vernis naturel",
+    "dimensions_cm": {
+      "width": 60,
+      "depth": 40,
+      "height": 45
+    },
+    "is_fictional": true
+  }
+]
