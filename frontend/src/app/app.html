@@ -1,10 +1,41 @@
-<main>
-  <header class="topbar">
-    <strong>SANAA</strong>
+<div class="app-shell">
+  <div class="grain" aria-hidden="true"></div>
+  <app-cursor />
+  <header class="topbar" [class.scrolled]="scroll.scrolled()" [class.hidden-nav]="scroll.hiddenNav()">
+    <a class="brand" routerLink="/" aria-label="SANAA, accueil">SANAA<span>ATELIER</span></a>
     <nav aria-label="Navigation principale">
-      <a href="/catalogue">Catalogue</a>
-      <a href="/demandes/nouvelle">Nouvelle demande</a>
+      <a routerLink="/catalogue">Catalogue</a>
+      <a routerLink="/catalogue" fragment="recherche">Rechercher</a>
+      @if (auth.isClient) {
+        <a routerLink="/espace">Mes demandes</a>
+      }
+      @if (auth.isStaff) {
+        <a routerLink="/atelier">Atelier</a>
+      }
+      @if (auth.isAdmin) {
+        <a routerLink="/admin">Administration</a>
+      }
     </nav>
+    <div class="account-nav">
+      @if (auth.user(); as user) {
+        <span class="account-name">{{ user.displayName }}</span>
+        <button type="button" class="link-button" (click)="logout()">Déconnexion</button>
+      } @else {
+        <a routerLink="/connexion">Connexion</a>
+        <a class="register-link" routerLink="/inscription">Créer un compte</a>
+      }
+    </div>
   </header>
+  @if (auth.sessionError()) {
+    <p class="global-notice" role="status">{{ auth.sessionError() }}</p>
+  }
+  @if (logoutError()) {
+    <p class="global-notice error" role="alert">{{ logoutError() }}</p>
+  }
   <router-outlet />
-</main>
+  <footer class="site-footer">
+    <a class="brand" routerLink="/">SANAA<span>ATELIER</span></a>
+    <p>Le geste juste, la pièce qui dure.</p>
+    <small>Projet pédagogique, données fictives</small>
+  </footer>
+</div>

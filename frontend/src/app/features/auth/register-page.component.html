@@ -1,0 +1,44 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">Rejoindre SANAA</p>
+    <h1>Créer un compte</h1>
+    <p class="auth-intro">Un compte client vous permet de discuter avec l’atelier et suivre vos commandes.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="register-name">Nom affiché</label>
+      <input id="register-name" type="text" autocomplete="name" formControlName="displayName" required />
+      @if (form.controls.displayName.touched && form.controls.displayName.invalid) {
+        <small class="field-error">Le nom est obligatoire (120 caractères maximum).</small>
+      }
+
+      <label for="register-email">Adresse courriel</label>
+      <input id="register-email" type="email" autocomplete="email" formControlName="email" required />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="field-error">Saisissez une adresse courriel valide.</small>
+      }
+
+      <label for="register-password">Mot de passe</label>
+      <input
+        id="register-password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+        required
+      />
+      <small class="field-hint">Au moins 8 caractères, avec majuscule, minuscule, chiffre et symbole.</small>
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="field-error">Le mot de passe doit contenir au moins 8 caractères.</small>
+      }
+
+      @if (error()) {
+        <p class="notice error" role="alert">{{ error() }}</p>
+      }
+
+      <button class="primary-button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Création…' : 'Créer mon compte client' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">Déjà inscrit ? <a routerLink="/connexion">Se connecter</a></p>
+  </div>
+</section>

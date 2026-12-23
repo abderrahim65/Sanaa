@@ -1,0 +1,68 @@
+<main class="detail-page">
+  <a class="back-link" routerLink="/catalogue">← Retour au catalogue</a>
+
+  @if (loading()) {
+    <p class="notice" role="status">Chargement de la fiche…</p>
+  } @else if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (product(); as item) {
+    <div class="detail-layout">
+      <section class="product-media" aria-label="Aperçu du produit" [style.view-transition-name]="'product-' + item.id">
+        @if (item.has3D && item.modelUrl && item.posterUrl) {
+          <app-product-viewer
+            [src]="item.modelUrl"
+            [poster]="item.posterUrl"
+            [description]="item.shortDescription"
+          />
+        } @else if (item.posterUrl) {
+          <div class="product-poster-stage">
+            <img [src]="item.posterUrl" [alt]="item.name" width="1600" height="1200" fetchpriority="high" />
+            <span>Pièce façonnée à l'atelier</span>
+          </div>
+        } @else {
+          <div class="visual-placeholder" role="img" [attr.aria-label]="item.name">
+            <span>{{ item.category }}</span>
+            <strong>{{ item.name }}</strong>
+            <p>Aperçu photo ou 3D à venir</p>
+          </div>
+        }
+      </section>
+
+      <article class="product-copy">
+        <p class="eyebrow">{{ item.category }} · {{ item.material }}</p>
+        <h1>{{ item.name }}</h1>
+        <p class="lead">{{ item.shortDescription }}</p>
+
+        <dl class="specifications">
+          <div>
+            <dt>Dimensions indicatives</dt>
+            <dd>{{ item.widthCm }} × {{ item.depthCm }} × {{ item.heightCm }} cm</dd>
+          </div>
+          <div>
+            <dt>Matière</dt>
+            <dd>{{ item.material }}</dd>
+          </div>
+          <div>
+            <dt>Finition</dt>
+            <dd>{{ item.finish }}</dd>
+          </div>
+        </dl>
+
+        <p class="description">{{ item.description }}</p>
+        @if (!item.has3D) {
+          <p class="notice">La visualisation 3D n'est pas disponible pour cette référence.</p>
+        }
+        <p class="disclaimer">
+          Aperçu indicatif. Les dimensions et finitions du devis font référence.
+        </p>
+        <a
+          class="primary-link request-product-link"
+          routerLink="/demandes/nouvelle"
+          [queryParams]="{ productId: item.id }"
+        >
+          Demander un devis pour cette pièce
+        </a>
+      </article>
+    </div>
+  }
+</main>

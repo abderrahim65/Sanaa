@@ -1,0 +1,100 @@
+<section class="workflow-page">
+  <header class="workflow-header">
+    <p class="eyebrow">Espace artisan</p>
+    <h1>Atelier & catalogue réel</h1>
+    <p>Publiez vos propres pièces réelles au catalogue et traitez les demandes clients reçues.</p>
+  </header>
+
+  <section class="workflow-card" style="margin-bottom: 32px;" aria-labelledby="new-product-title">
+    <h2 id="new-product-title" style="margin-top: 0; font-family: var(--font-display); font-weight: 550;">
+      Ajouter une pièce réelle au catalogue
+    </h2>
+    <form class="request-form" [formGroup]="productForm" (ngSubmit)="createProduct()">
+      <div class="form-grid">
+        <label>
+          Nom de la pièce
+          <input type="text" maxlength="120" formControlName="name" placeholder="Ex. Table basse en noyer massif Atlas" />
+        </label>
+        <label>
+          Catégorie
+          <select formControlName="category">
+            <option value="Table">Table</option>
+            <option value="Shelf">Étagère</option>
+            <option value="Stool">Tabouret</option>
+          </select>
+        </label>
+        <label>
+          Matière
+          <input type="text" maxlength="100" formControlName="material" placeholder="Ex. Noyer massif" />
+        </label>
+        <label>
+          Finition
+          <input type="text" maxlength="100" formControlName="finish" placeholder="Ex. Huile dure mate" />
+        </label>
+        <label>
+          Largeur (cm)
+          <input type="number" min="1" max="1000" formControlName="widthCm" />
+        </label>
+        <label>
+          Profondeur (cm)
+          <input type="number" min="1" max="1000" formControlName="depthCm" />
+        </label>
+        <label>
+          Hauteur (cm)
+          <input type="number" min="1" max="1000" formControlName="heightCm" />
+        </label>
+        <label>
+          Chemin image locale (optionnel)
+          <input type="text" maxlength="300" formControlName="posterUrl" placeholder="/images/ma-piece.webp" />
+        </label>
+        <label>
+          Chemin modèle 3D .glb local (optionnel)
+          <input type="text" maxlength="300" formControlName="modelUrl" placeholder="/models/ma-piece.glb" />
+        </label>
+      </div>
+      <label>
+        Résumé court (affiché sur la carte)
+        <input type="text" maxlength="240" formControlName="shortDescription" placeholder="Ex. Table basse artisanale compacte avec tablette basse." />
+      </label>
+      <label>
+        Description détaillée
+        <textarea rows="3" maxlength="2000" formControlName="description" placeholder="Usage, essence de bois, entretien, contraintes de fabrication…"></textarea>
+      </label>
+
+      @if (productError()) { <p class="notice error" role="alert">{{ productError() }}</p> }
+      @if (productSuccess()) { <p class="notice" role="status">{{ productSuccess() }}</p> }
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="savingProduct()">
+          {{ savingProduct() ? 'Publication…' : 'Publier la pièce' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <header class="workflow-header">
+    <p class="eyebrow">Dossiers clients</p>
+    <h2 style="margin: 0; font-family: var(--font-display); font-size: 2rem; font-weight: 500;">Demandes reçues</h2>
+  </header>
+
+  @if (loading()) {
+    <p class="notice" role="status">Chargement des demandes…</p>
+  } @else if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (requests().length === 0) {
+    <div class="workflow-card empty-state"><h2>Aucun dossier pour le moment</h2></div>
+  } @else {
+    <div class="workshop-list">
+      @for (request of requests(); track request.id) {
+        <article class="workflow-card workshop-row">
+          <div>
+            <p class="reference">{{ request.reference }} · {{ request.createdAt | date:'mediumDate' }}</p>
+            <h2>{{ request.productName || request.category }}</h2>
+            <p class="muted">Client : {{ request.clientName }} · {{ request.status }} · {{ request.quoteCount }} devis</p>
+          </div>
+          <a [routerLink]="['/demandes', request.id]">Ouvrir le dossier →</a>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -10,11 +10,15 @@ Toute divergence doit être corrigée dans le code, pas dans ce document, sauf d
 | Angular | `http://localhost:4200` | proxy `/api` → API .NET |
 | API .NET | `http://localhost:5080` | HTTPS `https://localhost:7080` |
 | Service IA | `http://127.0.0.1:8000` | jamais exposé publiquement |
-| PostgreSQL | `localhost:5433` | base `sanaa`, user `sanaa`, mot de passe `sanaa_dev` |
+| PostgreSQL | `localhost:5433` | base `sanaa`, user `sanaa`, mot de passe `sanaa_dev`, profil `http` |
+| SQLite hors ligne | fichier `SANAA.Api/sanaa-offline.db` | profil `sqlite`, aucune dépendance Docker |
 | MLflow | `http://127.0.0.1:5001` | développeurs uniquement |
 
 Le frontend appelle **toujours** `/api/...` en relatif. En production, l'API .NET sert le build
 Angular depuis `wwwroot`, ce qui garantit la même origine (cookies + anti-CSRF).
+Le profil `http` utilise PostgreSQL et ses migrations EF Core. Le profil `sqlite` initialise
+une base locale via `EnsureCreated`; les migrations PostgreSQL ne s'appliquent pas à ce fichier.
+Après une modification du schéma, recréer le fichier SQLite de développement.
 
 ## 2. Rôles et comptes de démonstration
 
@@ -34,9 +38,9 @@ L'inscription publique crée **toujours** un `Client`.
 
 - ASP.NET Core Identity, cookie d'authentification HttpOnly.
 - `Cookie.SameSite = Lax`, `Cookie.SecurePolicy = SameAsRequest` en développement, `Always` en production.
-- Anti-CSRF : cookie `XSRF-TOKEN`, en-tête `X-XSRF-TOKEN`, via `AntiforgeryOptions`
-  (`Cookie.Name = "XSRF-TOKEN"`, `HeaderName = "X-XSRF-TOKEN"`).
-  `GET /api/auth/csrf` force l'émission du cookie.
+- Anti-CSRF : cookie HttpOnly `SANAA.Antiforgery` et cookie de requête lisible
+  `XSRF-TOKEN`, envoyé dans l'en-tête `X-XSRF-TOKEN`.
+  `GET /api/auth/csrf` force l'émission des cookies.
 - Angular utilise `withCredentials: true` et `withXsrfConfiguration({ cookieName: 'XSRF-TOKEN', headerName: 'X-XSRF-TOKEN' })`.
 - Toutes les entrées sont validées côté serveur. Les messages sont rendus en texte pur.
 - Rate limiting sur `/api/auth/login` (5/min/IP) et `/api/search` (30/min/IP).
@@ -169,8 +173,9 @@ Règles :
 1. Filtres déterministes appliqués **côté .NET** (catégorie, matière, dimensions, publié, non archivé).
 2. Si `text` est vide → résultats filtrés triés par nom, `mode:"text"`.
 3. Sinon .NET envoie au service IA les IDs admissibles et le texte.
-4. Timeout .NET → IA : **3 secondes**. En cas d'échec/timeout, repli SQL (`ILIKE` sur nom,
-   description, matière, finition) et `degraded:true`, `mode:"text"`, `message` discret.
+4. Timeout .NET → IA : **3 secondes**. En cas d'échec/timeout, repli SQL sur nom,
+   description, matière et finition (`ILIKE` PostgreSQL, `LIKE` SQLite), puis
+   `degraded:true`, `mode:"text"`, `message` discret.
 5. Le score n'est jamais présenté comme une probabilité.
 6. Le texte brut n'est pas journalisé : seul le hash est conservé.
 
@@ -231,6 +236,7 @@ Règles :
 - Version auto-incrémentée par demande.
 - La création d'un devis passe la demande à `Quoted` et marque `Superseded` les devis `Sent`
   antérieurs.
+- Une seule version d'une demande peut être acceptée.
 - `TotalAmount` = somme des `LineTotal`, recalculée serveur en `decimal`.
 - Accepter : seul un devis `Sent`, non expiré (`ValidUntil >= aujourd'hui`), de la dernière
   version, peut être accepté.
@@ -247,6 +253,11 @@ GET    /api/orders?page=1&pageSize=20
 GET    /api/orders/{id}
 PATCH  /api/orders/{id}/status       (Artisan|Admin)  { status, note? }
 ```
+
+Les demandes et commandes ne sont visibles par un client que si elles lui appartiennent.
+La création/version d'un devis et son acceptation sont sérialisées par demande; l'acceptation
+et la création de la commande avec son historique initial sont atomiques. Une répétition
+d'acceptation renvoie la commande existante sans en créer une autre.
 
 `OrderDto` :
 ```json

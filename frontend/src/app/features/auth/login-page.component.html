@@ -1,0 +1,39 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <p class="eyebrow">Votre espace SANAA</p>
+    <h1>Connexion</h1>
+    <p class="auth-intro">Retrouvez vos demandes et suivez leur fabrication.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="login-email">Adresse courriel</label>
+      <input id="login-email" type="email" autocomplete="email" formControlName="email" required />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="field-error">Saisissez une adresse courriel valide.</small>
+      }
+
+      <label for="login-password">Mot de passe</label>
+      <input
+        id="login-password"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+        required
+      />
+
+      <label class="checkbox-label">
+        <input type="checkbox" formControlName="rememberMe" />
+        Rester connecté
+      </label>
+
+      @if (error()) {
+        <p class="notice error" role="alert">{{ error() }}</p>
+      }
+
+      <button class="primary-button" type="submit" [disabled]="busy()">
+        {{ busy() ? 'Connexion…' : 'Se connecter' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">Nouveau sur SANAA ? <a routerLink="/inscription">Créer un compte</a></p>
+  </div>
+</section>

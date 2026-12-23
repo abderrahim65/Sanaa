@@ -1,0 +1,40 @@
+<section class="workflow-page">
+  <header class="workflow-header split-header">
+    <div>
+      <p class="eyebrow">Espace client</p>
+      <h1>Mes demandes</h1>
+      <p>Échangez avec l’atelier, consultez vos devis et suivez vos commandes.</p>
+    </div>
+    <a class="primary-link" routerLink="/demandes/nouvelle">Nouvelle demande</a>
+  </header>
+
+  @if (loading()) {
+    <p class="notice" role="status">Chargement de vos demandes…</p>
+  } @else if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (requests().length === 0) {
+    <div class="workflow-card empty-state">
+      <h2>Votre espace est prêt</h2>
+      <p>Vous n’avez pas encore envoyé de demande à l’atelier.</p>
+      <a class="primary-link" routerLink="/demandes/nouvelle">Décrire un projet</a>
+    </div>
+  } @else {
+    <div class="request-grid">
+      @for (request of requests(); track request.id) {
+        <article class="workflow-card request-card">
+          <div class="card-heading">
+            <span class="status-pill">{{ request.status }}</span>
+            <time [attr.datetime]="request.createdAt">{{ request.createdAt | date:'mediumDate' }}</time>
+          </div>
+          <h2><a [routerLink]="['/demandes', request.id]">{{ request.productName || request.category }}</a></h2>
+          <p class="reference">{{ request.reference }}</p>
+          <p>
+            {{ request.quoteCount }} devis
+            @if (request.orderStatus) { · Commande {{ request.orderStatus }} }
+          </p>
+          <a class="details-link" [routerLink]="['/demandes', request.id]">Ouvrir le dossier →</a>
+        </article>
+      }
+    </div>
+  }
+</section>

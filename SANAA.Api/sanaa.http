@@ -1,0 +1,188 @@
+@baseUrl = http://localhost:5080
+@xsrfToken = replace-with-token-from-XSRF-TOKEN-cookie
+@requestId = replace-after-creating-a-request
+@quoteId = replace-after-creating-a-quote
+@orderId = replace-after-accepting-a-quote
+@searchId = replace-after-searching
+@adminUserId = replace-with-user-guid
+
+### Request the anti-CSRF token (copy the XSRF-TOKEN cookie into @xsrfToken; refresh it after login/logout)
+GET {{baseUrl}}/api/auth/csrf
+
+### Register a client account
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "email": "new-client@example.test",
+  "password": "Client!12345",
+  "displayName": "Nouveau client"
+}
+
+### Sign in
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "email": "client@sanaa.local",
+  "password": "Client!123",
+  "rememberMe": false
+}
+
+### Read the current account
+GET {{baseUrl}}/api/auth/me
+
+### Sign out
+POST {{baseUrl}}/api/auth/logout
+X-XSRF-TOKEN: {{xsrfToken}}
+
+### Read products from PostgreSQL
+GET {{baseUrl}}/api/products?page=1&pageSize=12
+
+### Search the catalogue (semantic when AI is available, otherwise text fallback)
+POST {{baseUrl}}/api/search
+Content-Type: application/json
+
+{
+  "text": "petite table en chêne",
+  "category": null,
+  "material": null,
+  "maxWidthCm": 60,
+  "maxDepthCm": null,
+  "maxHeightCm": null,
+  "limit": 12
+}
+
+### Submit search feedback as the signed-in Client
+POST {{baseUrl}}/api/search-feedback
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "searchId": "{{searchId}}",
+  "productId": null,
+  "isUseful": true
+}
+
+### Read AI and search metrics as Artisan or Admin
+GET {{baseUrl}}/api/admin/ai-status
+
+### List users as Admin
+GET {{baseUrl}}/api/admin/users
+
+### Change a user's status as Admin
+PATCH {{baseUrl}}/api/admin/users/{{adminUserId}}/status
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "isActive": false
+}
+
+### Read a non-existent product
+GET {{baseUrl}}/api/products/00000000-0000-0000-0000-000000000000
+
+### List the authenticated user's requests
+GET {{baseUrl}}/api/requests?page=1&pageSize=20
+
+### Create a custom request as the Client demo account
+POST {{baseUrl}}/api/requests
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "category": "Table",
+  "widthCm": 60,
+  "depthCm": 40,
+  "heightCm": 45,
+  "material": "Chêne",
+  "finish": "Huile naturelle",
+  "quantity": 1,
+  "description": "Je souhaite une table compacte avec une niche de rangement.",
+  "productId": null,
+  "desiredDate": null
+}
+
+### Read a request
+GET {{baseUrl}}/api/requests/{{requestId}}
+
+### Add a message to the request conversation
+POST {{baseUrl}}/api/requests/{{requestId}}/messages
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "body": "Bonjour, pouvez-vous confirmer la finition souhaitée ?"
+}
+
+### Sign in as the Artisan demo account (refresh @xsrfToken from the cookie)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "email": "artisan@sanaa.local",
+  "password": "Artisan!123",
+  "rememberMe": false
+}
+
+### Create a quote version as Artisan
+POST {{baseUrl}}/api/requests/{{requestId}}/quotes
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "validUntil": "2027-12-31",
+  "leadTimeDays": 14,
+  "lines": [
+    {
+      "designation": "Plateau chêne massif",
+      "quantity": 1,
+      "unitPrice": 1200.00
+    }
+  ]
+}
+
+### Sign in as the owning Client (refresh @xsrfToken from the cookie)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "email": "client@sanaa.local",
+  "password": "Client!123",
+  "rememberMe": false
+}
+
+### Accept the latest, non-expired quote
+POST {{baseUrl}}/api/quotes/{{quoteId}}/accept
+X-XSRF-TOKEN: {{xsrfToken}}
+
+### List orders visible to the authenticated user
+GET {{baseUrl}}/api/orders?page=1&pageSize=20
+
+### Read an order
+GET {{baseUrl}}/api/orders/{{orderId}}
+
+### Sign in as the Artisan demo account before changing order status
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "email": "artisan@sanaa.local",
+  "password": "Artisan!123",
+  "rememberMe": false
+}
+
+### Advance an order through the allowed workflow
+PATCH {{baseUrl}}/api/orders/{{orderId}}/status
+Content-Type: application/json
+X-XSRF-TOKEN: {{xsrfToken}}
+
+{
+  "status": "InPreparation",
+  "note": "Début de préparation"
+}

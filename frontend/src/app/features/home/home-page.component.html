@@ -1,0 +1,80 @@
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" appParallax [speed]="0.12" src="/images/table-appoint.webp" alt="Table d'appoint en bois façonnée par l'atelier" width="1600" height="1200" fetchpriority="high" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Mobilier artisanal · Fait pour vous</p>
+      <h1 id="hero-title">Décrivez l'objet.<br /><em>L'atelier fait le reste.</em></h1>
+      <p class="hero-lead">Une idée, quelques mesures, une matière. Nous vous aidons à trouver la bonne pièce et à la faire naître.</p>
+      <div class="hero-actions">
+        <a class="button button-light" appMagnetic routerLink="/catalogue">Explorer le catalogue <span aria-hidden="true">↗</span></a>
+        <a class="hero-secondary" appMagnetic [strength]="0.15" routerLink="/catalogue" fragment="recherche">Décrire mon besoin <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <p class="hero-index"><span>01</span> / L'ATELIER SANAA</p>
+    <a class="scroll-cue" href="#manifesto" aria-label="Faire défiler vers la suite">Défiler <span aria-hidden="true">↓</span></a>
+  </section>
+
+  <section class="manifesto" id="manifesto" appReveal aria-labelledby="manifesto-title">
+    <p class="eyebrow">De l'idée à l'objet</p>
+    <h2 id="manifesto-title">Le beau commence<br />par <em>une bonne écoute.</em></h2>
+    <p>Une recherche pensée pour vos mots. Des références pour préciser votre envie. Un devis clair pour donner forme au projet.</p>
+    <span class="manifesto-mark" aria-hidden="true">S.</span>
+  </section>
+
+  <section class="references" aria-labelledby="references-title">
+    <header class="section-heading">
+      <div><p class="eyebrow">Pièces de l'atelier</p><h2 id="references-title">Des formes essentielles,<br /><em>faites pour durer.</em></h2></div>
+      <a class="text-link" routerLink="/catalogue">Toutes les références <span aria-hidden="true">↗</span></a>
+    </header>
+    @if (products().length) {
+      <div class="reference-grid">
+        @for (product of products(); track product.id; let i = $index) {
+          <a class="reference-card" [routerLink]="['/produits', product.id]">
+            <div class="reference-image">
+              <img [src]="product.posterUrl || '/images/table-appoint.webp'" [alt]="product.name" width="800" height="1000" loading="lazy" />
+              <span class="reference-number">0{{ i + 1 }}</span>
+              @if (product.has3D) { <span class="reference-tag">Vue 3D disponible</span> }
+            </div>
+            <div class="reference-meta"><div><h3>{{ product.name }}</h3><p>{{ product.category }} · {{ product.material }}</p></div><span aria-hidden="true">↗</span></div>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="reference-grid reference-fallback">
+        <a class="reference-card" routerLink="/catalogue"><div class="reference-image"><img src="/images/table-appoint.webp" alt="Table d'appoint en bois" width="800" height="1000" loading="lazy" /><span class="reference-number">01</span></div><div class="reference-meta"><div><h3>Table d'appoint</h3><p>Table · Chêne</p></div><span aria-hidden="true">↗</span></div></a>
+        <a class="reference-card" routerLink="/catalogue"><div class="reference-image"><img src="/images/etagere-murale.webp" alt="Étagère murale en bois" width="800" height="1000" loading="lazy" /><span class="reference-number">02</span></div><div class="reference-meta"><div><h3>Étagère murale</h3><p>Étagère · Bois massif</p></div><span aria-hidden="true">↗</span></div></a>
+        <a class="reference-card" routerLink="/catalogue"><div class="reference-image"><img src="/images/tabouret-comptoir.webp" alt="Tabouret en bois" width="800" height="1000" loading="lazy" /><span class="reference-number">03</span></div><div class="reference-meta"><div><h3>Tabouret d'atelier</h3><p>Assise · Bois massif</p></div><span aria-hidden="true">↗</span></div></a>
+      </div>
+    }
+  </section>
+
+  <section class="process" appReveal aria-labelledby="process-title">
+    <div class="process-heading"><p class="eyebrow">Simplement, ensemble</p><h2 id="process-title">Du premier croquis<br />à <em>la dernière finition.</em></h2><p>Chaque étape vous rapproche d'une pièce faite à votre mesure.</p></div>
+    <ol class="steps">
+      <li><span>01</span><div><h3>Décrivez</h3><p>Partagez votre idée, vos dimensions et ce qui compte pour vous.</p></div></li>
+      <li><span>02</span><div><h3>Comparez</h3><p>Explorez des créations proches et leurs aperçus en trois dimensions.</p></div></li>
+      <li><span>03</span><div><h3>Validez le devis</h3><p>Choisissez une proposition claire, versionnée et préparée par l'artisan.</p></div></li>
+      <li><span>04</span><div><h3>Suivez la fabrication</h3><p>Retrouvez les échanges et chaque avancée dans votre dossier.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="atelier-preview" appReveal aria-labelledby="atelier-title">
+    <div class="atelier-copy">
+      <p class="eyebrow">Un objet, sous tous ses angles</p>
+      <h2 id="atelier-title">Approchez-vous.<br /><em>La matière prend forme.</em></h2>
+      <p>Tournez la table, observez ses proportions et imaginez-la chez vous. Le modèle se charge uniquement lorsque vous choisissez de l'explorer.</p>
+      <a class="text-link" routerLink="/catalogue">Découvrir les trois pièces <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="atelier-object">
+      <div class="object-orbit orbit-one" aria-hidden="true"></div>
+      <div class="object-orbit orbit-two" aria-hidden="true"></div>
+      <div class="object-viewer">
+        <app-product-viewer src="/models/table-appoint.glb" poster="/images/table-appoint.webp" description="Table d'appoint SANAA en bois, vue de trois quarts" />
+      </div>
+      <p class="object-caption"><span>01 / 03</span> TABLE D'APPOINT · BOIS MASSIF</p>
+    </div>
+  </section>
+
+  <aside class="honesty"><span class="honesty-mark" aria-hidden="true">✳</span><p><strong>Un aperçu pour se projeter.</strong><br />Les dimensions et finitions du devis font référence.</p><a routerLink="/catalogue">Voir les pièces <span aria-hidden="true">↗</span></a></aside>
+</main>

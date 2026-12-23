@@ -1,0 +1,132 @@
+<section class="workflow-page">
+  <header class="workflow-header">
+    <p class="eyebrow">Projet sur mesure</p>
+    <h1>Décrire votre demande</h1>
+    <p>Indiquez les dimensions et les matériaux souhaités en quatre étapes simples. L’atelier vous répondra dans votre espace.</p>
+  </header>
+
+  <div class="wizard-layout">
+    <aside class="wizard-rail" aria-label="Étapes de la demande">
+      <ol>
+        @for (item of steps; track item.label; let i = $index) {
+          <li [class.active]="step() === i" [class.done]="step() > i">
+            <button
+              type="button"
+              [attr.aria-current]="step() === i ? 'step' : null"
+              (click)="i <= step() ? step.set(i) : null"
+              [disabled]="i > step()"
+            >
+              <span class="rail-index">{{ i + 1 }}</span>
+              <span>{{ item.label }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    </aside>
+
+    <form class="workflow-card request-form wizard-form" [formGroup]="form" (ngSubmit)="submit()">
+      @if (step() === 0) {
+        <div class="wizard-panel">
+          <h2>1. Quel objet imaginez-vous ?</h2>
+          <p class="muted">Choisissez la catégorie principale de votre projet.</p>
+          <label>
+            Type de mobilier
+            <select formControlName="category">
+              @for (option of categories; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          </label>
+        </div>
+      }
+
+      @if (step() === 1) {
+        <div class="wizard-panel">
+          <h2>2. Dimensions souhaitées</h2>
+          <p class="muted">Mesures indicatives en centimètres (entre 1 et 1000 cm).</p>
+          <div class="form-grid">
+            <label>
+              Largeur (cm)
+              <input type="number" min="1" max="1000" formControlName="widthCm" />
+            </label>
+            <label>
+              Profondeur (cm)
+              <input type="number" min="1" max="1000" formControlName="depthCm" />
+            </label>
+            <label>
+              Hauteur (cm)
+              <input type="number" min="1" max="1000" formControlName="heightCm" />
+            </label>
+          </div>
+        </div>
+      }
+
+      @if (step() === 2) {
+        <div class="wizard-panel">
+          <h2>3. Matière, finition et quantité</h2>
+          <p class="muted">Indiquez « à conseiller » si vous souhaitez une proposition de l’atelier.</p>
+          <div class="form-grid">
+            <label>
+              Matière souhaitée
+              <input type="text" maxlength="100" formControlName="material" placeholder="Ex. chêne massif" />
+            </label>
+            <label>
+              Finition souhaitée
+              <input type="text" maxlength="100" formControlName="finish" placeholder="Ex. huile naturelle ou à conseiller" />
+            </label>
+            <label>
+              Quantité
+              <input type="number" min="1" max="100" formControlName="quantity" />
+            </label>
+          </div>
+        </div>
+      }
+
+      @if (step() === 3) {
+        <div class="wizard-panel">
+          <h2>4. Date souhaitée et description</h2>
+          <p class="muted">La date souhaitée est indicative et n’est pas garantie avant validation du devis.</p>
+          <label>
+            Date souhaitée (facultatif)
+            <input type="date" formControlName="desiredDate" />
+          </label>
+          <label>
+            Description du projet
+            <textarea rows="5" maxlength="2000" formControlName="description"
+              placeholder="Décrivez l’usage, les contraintes d’espace et les détails importants…"></textarea>
+          </label>
+
+          <div class="wizard-summary" aria-label="Récapitulatif de votre demande">
+            <h3>Récapitulatif</h3>
+            <p>
+              <strong>{{ selectedCategoryLabel() }}</strong> ·
+              {{ form.controls.widthCm.value }} × {{ form.controls.depthCm.value }} × {{ form.controls.heightCm.value }} cm ·
+              {{ form.controls.material.value || '—' }} · {{ form.controls.finish.value || '—' }} ·
+              qté {{ form.controls.quantity.value }}
+            </p>
+          </div>
+        </div>
+      }
+
+      @if (error()) {
+        <p class="notice error" role="alert">{{ error() }}</p>
+      }
+
+      <div class="form-actions">
+        @if (step() === 0) {
+          <a class="secondary-button" routerLink="/catalogue">Annuler</a>
+        } @else {
+          <button class="secondary-button" type="button" (click)="prevStep()">← Précédent</button>
+        }
+
+        @if (step() < steps.length - 1) {
+          <button class="primary-button" type="button" (click)="nextStep()">Continuer →</button>
+        } @else {
+          <button class="primary-button" type="submit" [disabled]="busy()">
+            {{ busy() ? 'Envoi…' : 'Envoyer à l’atelier' }}
+          </button>
+        }
+      </div>
+    </form>
+  </div>
+</section>

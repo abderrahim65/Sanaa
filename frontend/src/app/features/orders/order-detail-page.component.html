@@ -1,0 +1,79 @@
+<section class="workflow-page">
+  @if (loading()) {
+    <p class="notice" role="status">Chargement du suivi…</p>
+  } @else if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (order(); as detail) {
+    <header class="workflow-header">
+      <a class="back-link" [routerLink]="['/demandes', detail.requestId]">← Retour au dossier</a>
+      <p class="eyebrow">Suivi de fabrication · {{ detail.reference }}</p>
+      <h1>{{ detail.status }}</h1>
+      <p>Devis {{ detail.quoteNumber }} · {{ detail.totalAmount | number:'1.2-2' }} MAD</p>
+      @if (detail.targetDate) {
+        <p>Date cible : <time [attr.datetime]="detail.targetDate">{{ detail.targetDate | date:'longDate' }}</time></p>
+      }
+    </header>
+
+    @if (detail.status === 'Cancelled') {
+      <p class="notice error" role="status">Cette commande a été annulée.</p>
+    } @else {
+      <ol class="order-stepper" aria-label="Avancement de la fabrication">
+        @for (step of orderSteps; track step.key; let i = $index) {
+          <li
+            [class.done]="stepIndex(detail.status) > i"
+            [class.current]="stepIndex(detail.status) === i"
+            [attr.aria-current]="stepIndex(detail.status) === i ? 'step' : null"
+          >
+            <span class="step-dot" aria-hidden="true"></span>
+            <span class="step-label">{{ step.label }}</span>
+          </li>
+        }
+      </ol>
+    }
+
+    <div class="detail-layout">
+      <section class="workflow-card">
+        <h2>Historique de fabrication</h2>
+        <ol class="order-history">
+          @for (entry of detail.history; track entry.changedAt + entry.toStatus) {
+            <li>
+              <strong>{{ entry.toStatus }}</strong>
+              @if (entry.fromStatus) { <span> · depuis {{ entry.fromStatus }}</span> }
+              <time [attr.datetime]="entry.changedAt">{{ entry.changedAt | date:'medium' }}</time>
+              <p>{{ entry.authorName }}@if (entry.note) { · {{ entry.note }} }</p>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <aside class="workflow-card">
+        <h2>État de la commande</h2>
+        <p class="status-pill">{{ detail.status }}</p>
+        @if (auth.isStaff && detail.allowedNextStatuses.length > 0) {
+          <form class="order-controls" (ngSubmit)="updateStatus()">
+            <label>
+              Prochaine étape
+              <select [formControl]="selectedStatus">
+                @for (status of detail.allowedNextStatuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Note pour le client (facultatif)
+              <textarea rows="3" maxlength="500" [formControl]="note"></textarea>
+            </label>
+            @if (updateError()) { <p class="notice error" role="alert">{{ updateError() }}</p> }
+            <button class="primary-button" type="submit" [disabled]="busy()">
+              {{ busy() ? 'Mise à jour…' : 'Mettre à jour le statut' }}
+            </button>
+          </form>
+        } @else if (detail.allowedNextStatuses.length === 0) {
+          <p class="muted">Cette commande est terminée. Aucun autre changement n’est possible.</p>
+        } @else {
+          <p class="muted">L’atelier mettra à jour le statut au fil de la fabrication.</p>
+        }
+      </aside>
+    </div>
+  }
+</section>

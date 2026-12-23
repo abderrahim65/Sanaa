@@ -1,0 +1,164 @@
+<section class="workflow-page">
+  @if (loading()) {
+    <p class="notice" role="status">Chargement du dossier…</p>
+  } @else if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (request(); as detail) {
+    <header class="workflow-header">
+      <a class="back-link" routerLink="/espace">← Retour à mes demandes</a>
+      <p class="eyebrow">Dossier {{ detail.reference }}</p>
+      <h1>{{ detail.productName || detail.category }}</h1>
+      <p>{{ detail.status }} · {{ detail.widthCm }} × {{ detail.depthCm }} × {{ detail.heightCm }} cm ·
+        {{ detail.material }} · {{ detail.finish }} · quantité {{ detail.quantity }}</p>
+    </header>
+
+    @if (detail.order) {
+      <div class="notice order-notice accepted-banner">
+        <svg class="check-draw" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="var(--c-moss)" stroke-width="2" />
+          <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--c-moss)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>Commande confirmée · {{ detail.order.reference }} · {{ detail.order.status }}</span>
+        <a [routerLink]="['/commandes', detail.order.id]">Suivre la commande →</a>
+      </div>
+    }
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <section class="workflow-card">
+          <h2>Votre projet</h2>
+          <p class="request-description">{{ detail.description }}</p>
+          @if (detail.desiredDate) {
+            <p>Date souhaitée : <time [attr.datetime]="detail.desiredDate">{{ detail.desiredDate | date:'longDate' }}</time></p>
+          }
+          <p class="muted">Client : {{ detail.client.displayName }}</p>
+        </section>
+
+        <section class="workflow-card conversation">
+          <h2>Échanges avec l’atelier</h2>
+          @if (detail.messages.length === 0) {
+            <p class="muted">Aucun message pour le moment. Posez une question à l’atelier.</p>
+          }
+          <ol class="message-list">
+            @for (message of detail.messages; track message.id) {
+              <li>
+                <div class="message-meta">
+                  <strong>{{ message.authorName }}</strong>
+                  <span>{{ message.authorRole }}</span>
+                  <time [attr.datetime]="message.createdAt">{{ message.createdAt | date:'short' }}</time>
+                </div>
+                <p>{{ message.body }}</p>
+              </li>
+            }
+          </ol>
+          <form [formGroup]="messageForm" (ngSubmit)="sendMessage()">
+            <label for="request-message">Votre message</label>
+            <textarea id="request-message" rows="3" maxlength="4000" formControlName="body"></textarea>
+            @if (messageError()) { <p class="notice error" role="alert">{{ messageError() }}</p> }
+            <button class="primary-button" type="submit" [disabled]="messageBusy()">
+              {{ messageBusy() ? 'Envoi…' : 'Envoyer le message' }}
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <aside class="detail-side">
+        <section class="workflow-card">
+          <h2>Devis de l’atelier</h2>
+          @if (detail.quotes.length === 0) {
+            <p class="muted">L’atelier n’a pas encore envoyé de devis.</p>
+          } @else if (detail.quotes.length > 1) {
+            <div class="quote-version-pills" role="tablist" aria-label="Versions du devis">
+              @for (quote of detail.quotes; track quote.id) {
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="(selectedQuoteVersion() ?? quote.version) === quote.version"
+                  [class.active]="(selectedQuoteVersion() ?? quote.version) === quote.version"
+                  (click)="selectedQuoteVersion.set(quote.version)"
+                >
+                  V{{ quote.version }}
+                </button>
+              }
+            </div>
+          }
+          @for (quote of detail.quotes; track quote.id) {
+            @if (selectedQuoteVersion() === null || selectedQuoteVersion() === quote.version) {
+            <article class="quote-card" [class.stamped]="quote.status === 'Expired' || quote.status === 'Superseded'">
+              <div class="card-heading">
+                <strong>{{ quote.number }} · v{{ quote.version }}</strong>
+                <span class="status-pill" [class.inactive]="quote.status === 'Expired' || quote.status === 'Superseded'">
+                  @if (quote.status === 'Expired') { Expiré } @else if (quote.status === 'Superseded') { Remplacé } @else { {{ quote.status }} }
+                </span>
+              </div>
+              <p class="quote-total">{{ quote.totalAmount | number:'1.2-2' }} {{ quote.currency }}</p>
+              <p class="muted">Valable jusqu’au {{ quote.validUntil | date:'longDate' }} · délai {{ quote.leadTimeDays }} jours</p>
+              <ul class="quote-lines">
+                @for (line of quote.lines; track line.id) {
+                  <li>{{ line.designation }} · {{ line.quantity }} × {{ line.unitPrice | number:'1.2-2' }} =
+                    {{ line.lineTotal | number:'1.2-2' }} {{ quote.currency }}</li>
+                }
+              </ul>
+              @if (canAcceptQuote(quote)) {
+                <button
+                  class="primary-button"
+                  type="button"
+                  [disabled]="acceptingQuoteId() !== ''"
+                  (click)="acceptQuote(quote.id)"
+                >
+                  {{ acceptingQuoteId() === quote.id ? 'Acceptation…' : 'Accepter ce devis' }}
+                </button>
+              }
+              <button class="secondary-button no-print" type="button" (click)="printQuote()">
+                Imprimer le devis
+              </button>
+            </article>
+            }
+          }
+          @if (quoteError()) { <p class="notice error" role="alert">{{ quoteError() }}</p> }
+        </section>
+
+        @if (auth.isStaff && detail.status !== 'Accepted' && detail.status !== 'Cancelled') {
+          <section class="workflow-card quote-editor">
+            <h2>Préparer un devis</h2>
+            <form [formGroup]="quoteForm" (ngSubmit)="sendQuote()">
+              <label>
+                Valable jusqu’au
+                <input type="date" formControlName="validUntil" />
+              </label>
+              <label>
+                Délai de fabrication (jours)
+                <input type="number" min="1" max="365" formControlName="leadTimeDays" />
+              </label>
+              <div class="quote-line-editor" formArrayName="lines">
+                @for (line of quoteLines.controls; track $index; let i = $index) {
+                  <fieldset [formGroupName]="i">
+                    <legend>Ligne {{ i + 1 }}</legend>
+                    <label>
+                      Désignation
+                      <input type="text" maxlength="200" formControlName="designation" />
+                    </label>
+                    <div class="line-fields">
+                      <label>Qté <input type="number" min="1" max="100" formControlName="quantity" /></label>
+                      <label>Prix unitaire (MAD) <input type="number" min="0.01" step="0.01" formControlName="unitPrice" /></label>
+                    </div>
+                    @if (quoteLines.length > 1) {
+                      <button class="text-button" type="button" (click)="removeQuoteLine(i)">Retirer</button>
+                    }
+                  </fieldset>
+                }
+              </div>
+              <button class="secondary-button" type="button" (click)="addQuoteLine()" [disabled]="quoteLines.length >= 50">
+                Ajouter une ligne
+              </button>
+              @if (quoteError()) { <p class="notice error" role="alert">{{ quoteError() }}</p> }
+              <button class="primary-button" type="submit" [disabled]="quoteBusy()">
+                {{ quoteBusy() ? 'Envoi…' : 'Envoyer le devis' }}
+              </button>
+            </form>
+          </section>
+        }
+      </aside>
+    </div>
+  }
+</section>

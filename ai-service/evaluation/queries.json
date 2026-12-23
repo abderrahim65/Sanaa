@@ -1,0 +1,722 @@
+{
+  "version": "1.0.0",
+  "status": "synthetic-annotated-split",
+  "note": "Jeu d'évaluation pédagogique (données fictives), réparti 60 dev / 20 val / 20 test.",
+  "splits": {
+    "dev": 60,
+    "val": 20,
+    "test": 20
+  },
+  "cases": [
+    {
+      "split": "dev",
+      "query": "petite table de salon avec rangement pour livres et paniers",
+      "relevant_ids": [
+        "fb88481f-a79d-5ca1-81d0-bef717478c11",
+        "cc93dce0-27de-5eb9-b8d1-32a9caa32fca"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "meuble peu encombrant pour poser une lampe près du canapé",
+      "relevant_ids": [
+        "fb88481f-a79d-5ca1-81d0-bef717478c11",
+        "6efe5a34-50d5-5aa4-b07e-aeaaddd02e48"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table pliante pour studio que l'on peut ranger derrière une porte",
+      "relevant_ids": [
+        "b75e868f-93ee-5216-b6cd-7975c07accff"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint repliable facile à déplacer dans un petit logement",
+      "relevant_ids": [
+        "b75e868f-93ee-5216-b6cd-7975c07accff"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table de chevet pour chambre avec un tiroir et une niche",
+      "relevant_ids": [
+        "1739f83d-9611-5d95-83ec-2aae3c17068c"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "petite table de nuit en bois clair avec tiroir",
+      "relevant_ids": [
+        "1739f83d-9611-5d95-83ec-2aae3c17068c"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table ronde en chêne pour coin lecture",
+      "relevant_ids": [
+        "30b9cb77-3f1d-52be-97ed-a9d5d4e8fd1e"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint ronde minimaliste bois naturel",
+      "relevant_ids": [
+        "30b9cb77-3f1d-52be-97ed-a9d5d4e8fd1e"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table basse en noyer pour grand salon",
+      "relevant_ids": [
+        "af16ee15-f67f-5d38-845b-6846488563e0"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "guéridon léger en pin pour tasse de café",
+      "relevant_ids": [
+        "57dd28e8-1a4c-5a64-94b2-52d34546869f"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "petite table avec tiroir discret pour clés et lunettes",
+      "relevant_ids": [
+        "863aaa00-4064-5e3b-8376-8cee4d906ac7"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tables gigognes en frêne pour recevoir des invités",
+      "relevant_ids": [
+        "ea47b7ce-66ad-5537-8ca0-05b8d27f07bc"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint trépied au style sculptural en noyer",
+      "relevant_ids": [
+        "19ee440d-2580-53cd-9d44-2cde2b57962e"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table sur roulettes mobile pour télétravail",
+      "relevant_ids": [
+        "84542c68-dce2-5809-b9e5-0d83f7d24f66"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "console murale fine pour entrée étroite",
+      "relevant_ids": [
+        "2aeea518-2355-5573-951e-5dd8d8fc0234"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint de coin pour angle de pièce",
+      "relevant_ids": [
+        "4ef158fd-ed28-5478-ae0d-804bc02586ef"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tables empilables en hêtre gain de place",
+      "relevant_ids": [
+        "f1a89cd2-f845-5bb4-922b-a18139235b64"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table marquetée artisanale style zellige en acacia",
+      "relevant_ids": [
+        "43f21374-084d-52fd-b91e-1002b3a30376"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table compacte pour petit studio en chêne",
+      "relevant_ids": [
+        "6efe5a34-50d5-5aa4-b07e-aeaaddd02e48"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table haute style bar en noyer massif",
+      "relevant_ids": [
+        "a6a80db1-0a87-5f91-9af6-fced3c14a7a8"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint bord brut naturel live edge",
+      "relevant_ids": [
+        "a64679a0-b660-5857-b58e-0e6c0966d94b"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "table d'appoint rustique cirée en pin",
+      "relevant_ids": [
+        "bdbf3da7-1cd3-5b8a-ad04-cc2598dc3830"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère murale en chêne pour habiller le salon",
+      "relevant_ids": [
+        "303224df-b7b8-5dea-97bb-2091768a842a",
+        "280bda53-3ee6-5315-9604-55b0102e8611"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère fixée au mur sans encombrer le sol",
+      "relevant_ids": [
+        "303224df-b7b8-5dea-97bb-2091768a842a",
+        "280bda53-3ee6-5315-9604-55b0102e8611"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère colonne étroite et haute en frêne",
+      "relevant_ids": [
+        "eb8bccbd-13e8-58fc-aad8-891fc36a042c"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "bibliothèque verticale pour espace étroit",
+      "relevant_ids": [
+        "eb8bccbd-13e8-58fc-aad8-891fc36a042c"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère compacte qui utilise un coin inutilisé",
+      "relevant_ids": [
+        "5e7d4e4e-6473-5d44-821b-1ef82791376d"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "rangement d'angle triangulaire en pin",
+      "relevant_ids": [
+        "5e7d4e4e-6473-5d44-821b-1ef82791376d"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère escalier en chêne pour salon",
+      "relevant_ids": [
+        "ee9ee952-864a-54b8-8764-acc64ea2e008"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère suspendue légère en hêtre",
+      "relevant_ids": [
+        "360c7b26-f6e5-5590-9cff-4f9fd81b8be9"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "cube de rangement modulable en frêne",
+      "relevant_ids": [
+        "77cb998f-4de4-5dec-be12-81034db2c822"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "bibliothèque basse en noyer pour livres sous fenêtre",
+      "relevant_ids": [
+        "d6d1566e-252c-500c-a4a7-0d9ae4939fba"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère basse pour salon avec de nombreux livres",
+      "relevant_ids": [
+        "d6d1566e-252c-500c-a4a7-0d9ae4939fba"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère avec tiroirs intégrés en acacia",
+      "relevant_ids": [
+        "a2351cb8-4312-5ca5-8ca0-75d5e282ec7b"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère décorative en zigzag design",
+      "relevant_ids": [
+        "ed0c3011-c7a4-594d-86da-90d90fa81f51"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "porte-revues mural ou au sol en pin",
+      "relevant_ids": [
+        "4382bb7f-2c5e-53d4-8872-837b6c398213"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "vitrine d'atelier en chêne pour objets fragiles",
+      "relevant_ids": [
+        "c4250fa2-6d18-57b9-b166-5ca758ac8aaf"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "rangement étroit pour couloir ou entrée",
+      "relevant_ids": [
+        "b20be4c7-a738-5488-b37a-76df4e2b247f"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère sur pieds réglable en pin",
+      "relevant_ids": [
+        "1536f3a1-8081-562b-9818-64547f99f27e"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "étagère courbe ondulée en noyer",
+      "relevant_ids": [
+        "453e2425-422c-52a6-97ce-7393c3399f34"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret haut pour comptoir de cuisine",
+      "relevant_ids": [
+        "88156c7d-a480-57a2-bdbb-3607207a9fdb",
+        "76f47e9a-09ab-5ac0-b65b-99d234f5cf0f"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "assise haute en chêne pour îlot central",
+      "relevant_ids": [
+        "88156c7d-a480-57a2-bdbb-3607207a9fdb",
+        "76f47e9a-09ab-5ac0-b65b-99d234f5cf0f"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret bas sécurisé pour enfant en hêtre",
+      "relevant_ids": [
+        "2132db23-7c35-5394-b085-894cbc85f6d0"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "petit banc ou tabouret pour chambre d'enfant",
+      "relevant_ids": [
+        "2132db23-7c35-5394-b085-894cbc85f6d0"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret tripode sculpté en noyer",
+      "relevant_ids": [
+        "276c5452-e3e0-51e9-b41d-7a69cf6dcbe1"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret pliable léger facile à transporter",
+      "relevant_ids": [
+        "9a2e473c-b205-5d35-a324-0c921ac2dd8f"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret empilable en pin pour atelier",
+      "relevant_ids": [
+        "640eeffe-2f06-5015-9f83-f05a8de9151d"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret rond design forme champignon en frêne",
+      "relevant_ids": [
+        "ffed52de-6b42-5a24-b91c-b740794512bc"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret artisanal assise tressée en acacia",
+      "relevant_ids": [
+        "1b18ce38-5af0-5138-9764-d6f54161b6d4"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret bar style industriel métal et chêne",
+      "relevant_ids": [
+        "06a9573b-85ad-55fe-826b-e3011496fcef"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret escabeau deux marches en pin",
+      "relevant_ids": [
+        "2fe4b24b-f7df-55d0-a98c-7cfbfabbbe26"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "marchepied en bois deux niveaux pour cuisine",
+      "relevant_ids": [
+        "2fe4b24b-f7df-55d0-a98c-7cfbfabbbe26"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret robuste quatre pieds massif en noyer",
+      "relevant_ids": [
+        "258d885f-e77e-5698-82d6-81a667b413d1"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret réglable en hauteur à vis en hêtre",
+      "relevant_ids": [
+        "4bfdb23a-ed6d-599f-a674-80a507fe619b"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret selle de ferme en chêne",
+      "relevant_ids": [
+        "e0f841e0-5659-5dc2-b840-0418fe030062"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret avec rangement creux sous l'assise",
+      "relevant_ids": [
+        "4086b186-39c2-545a-ba23-67b1b12da6cc"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "coffre tabouret en frêne avec espace intérieur",
+      "relevant_ids": [
+        "4086b186-39c2-545a-ba23-67b1b12da6cc"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret empilable robuste pour café",
+      "relevant_ids": [
+        "147dc192-129a-5665-b699-6adb0419158e"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "petit tabouret marocain sculpté en acacia",
+      "relevant_ids": [
+        "37258f19-627b-5941-8183-2524f06d724c"
+      ]
+    },
+    {
+      "split": "dev",
+      "query": "tabouret d'atelier mobile sur roulettes",
+      "relevant_ids": [
+        "bcc88efd-c793-502b-acbd-642db9319acb"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "table d'appoint ligne minimaliste en frêne",
+      "relevant_ids": [
+        "1194ab11-0134-5cc1-833b-11c1d66a4a5d"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "petite table moderne épurée bois clair",
+      "relevant_ids": [
+        "1194ab11-0134-5cc1-833b-11c1d66a4a5d"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "table basse avec rangement inférieur en chêne",
+      "relevant_ids": [
+        "cc93dce0-27de-5eb9-b8d1-32a9caa32fca"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "support en bois clair avec tablette dessous",
+      "relevant_ids": [
+        "cc93dce0-27de-5eb9-b8d1-32a9caa32fca"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "table en chêne étroite pour bout de canapé",
+      "relevant_ids": [
+        "6efe5a34-50d5-5aa4-b07e-aeaaddd02e48",
+        "cc93dce0-27de-5eb9-b8d1-32a9caa32fca"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "table gigogne gain de place en bois",
+      "relevant_ids": [
+        "ea47b7ce-66ad-5537-8ca0-05b8d27f07bc"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "cubes empilables pour organiser un bureau",
+      "relevant_ids": [
+        "4831f875-cad5-5da4-9d13-4c8b12f08aac"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "modules carrés empilables en frêne",
+      "relevant_ids": [
+        "4831f875-cad5-5da4-9d13-4c8b12f08aac"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "étagère murale cuisine pour épices et bocaux",
+      "relevant_ids": [
+        "743068ea-9baf-517c-bb03-f5166a76c906"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "support mural en chêne pour condiments",
+      "relevant_ids": [
+        "743068ea-9baf-517c-bb03-f5166a76c906"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "étagère rustique esprit campagne en pin",
+      "relevant_ids": [
+        "991c8419-c6d2-5480-91f1-26bac8150890"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "étagère suspendue au-dessus d'un bureau",
+      "relevant_ids": [
+        "9ede947a-ef2f-59f8-b40e-35bffb13effd"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "rangement mural en chêne pour coin travail",
+      "relevant_ids": [
+        "9ede947a-ef2f-59f8-b40e-35bffb13effd"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "petite étagère de chevet murale en acacia",
+      "relevant_ids": [
+        "2fdb8487-7850-52a5-b8d7-82d9ab724bfb"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "tabouret de comptoir avec assise inclinée en noyer",
+      "relevant_ids": [
+        "1f8e3a98-f93b-5b2e-aeb3-e1c5732df55a"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "assise ergonomique haute pour bar en bois foncé",
+      "relevant_ids": [
+        "1f8e3a98-f93b-5b2e-aeb3-e1c5732df55a"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "tabouret de jardin pliable en acacia",
+      "relevant_ids": [
+        "5e9d1881-f1c5-5604-95e7-67abf6636775"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "siège extérieur pliant en bois durable",
+      "relevant_ids": [
+        "5e9d1881-f1c5-5604-95e7-67abf6636775"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "tabouret design aux courbes douces en frêne",
+      "relevant_ids": [
+        "9990f9dd-14c9-5ce5-9a76-11407941f0e9"
+      ]
+    },
+    {
+      "split": "val",
+      "query": "assise contemporaine courbée bois clair",
+      "relevant_ids": [
+        "9990f9dd-14c9-5ce5-9a76-11407941f0e9"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "petite table en bois pour poser une plante ou une lampe",
+      "relevant_ids": [
+        "30b9cb77-3f1d-52be-97ed-a9d5d4e8fd1e",
+        "fb88481f-a79d-5ca1-81d0-bef717478c11"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "bout de canapé pratique avec espace pour magazines",
+      "relevant_ids": [
+        "fb88481f-a79d-5ca1-81d0-bef717478c11",
+        "cc93dce0-27de-5eb9-b8d1-32a9caa32fca"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "table d'appoint avec tiroir caché en acacia",
+      "relevant_ids": [
+        "863aaa00-4064-5e3b-8376-8cee4d906ac7"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "table étroite murale pour petit couloir",
+      "relevant_ids": [
+        "2aeea518-2355-5573-951e-5dd8d8fc0234"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "table ronde simple sur trois pieds en noyer",
+      "relevant_ids": [
+        "19ee440d-2580-53cd-9d44-2cde2b57962e"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "petite table qui se plie facilement pour un studio",
+      "relevant_ids": [
+        "b75e868f-93ee-5216-b6cd-7975c07accff"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "table mobile avec roulettes pour salon flexible",
+      "relevant_ids": [
+        "84542c68-dce2-5809-b9e5-0d83f7d24f66"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "étagère en bois fixée au mur pour décoration minimaliste",
+      "relevant_ids": [
+        "280bda53-3ee6-5315-9604-55b0102e8611"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "petite bibliothèque d'angle en bois de pin",
+      "relevant_ids": [
+        "5e7d4e4e-6473-5d44-821b-1ef82791376d"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "rangement vertical peu large pour salle de bain ou couloir",
+      "relevant_ids": [
+        "eb8bccbd-13e8-58fc-aad8-891fc36a042c",
+        "b20be4c7-a738-5488-b37a-76df4e2b247f"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "étagère en bois foncé basse pour ranger des livres",
+      "relevant_ids": [
+        "d6d1566e-252c-500c-a4a7-0d9ae4939fba"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "étagère murale pour ranger les pots d'épices",
+      "relevant_ids": [
+        "743068ea-9baf-517c-bb03-f5166a76c906"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "rangement mural en bois pour chambre près du lit",
+      "relevant_ids": [
+        "2fdb8487-7850-52a5-b8d7-82d9ab724bfb"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "étagère style vitrine pour exposer de la céramique",
+      "relevant_ids": [
+        "c4250fa2-6d18-57b9-b166-5ca758ac8aaf"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "tabouret de bar en bois avec dossier pour cuisine",
+      "relevant_ids": [
+        "76f47e9a-09ab-5ac0-b65b-99d234f5cf0f"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "assise haute métal et bois style bistrot",
+      "relevant_ids": [
+        "06a9573b-85ad-55fe-826b-e3011496fcef"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "petit tabouret bas solide pour enfant",
+      "relevant_ids": [
+        "2132db23-7c35-5394-b085-894cbc85f6d0"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "tabouret rond avec assise en corde tressée",
+      "relevant_ids": [
+        "1b18ce38-5af0-5138-9764-d6f54161b6d4"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "tabouret à vis réglable pour plan de travail",
+      "relevant_ids": [
+        "4bfdb23a-ed6d-599f-a674-80a507fe619b"
+      ]
+    },
+    {
+      "split": "test",
+      "query": "siège compact pliable pour terrasse ou jardin",
+      "relevant_ids": [
+        "5e9d1881-f1c5-5604-95e7-67abf6636775"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+:root {
+  --c-ink: #14110f;
+  --c-ink-2: #231e1a;
+  --c-paper: #f6f1ea;
+  --c-paper-2: #ede5da;
+  --c-wood: #b9834a;
+  --c-wood-2: #8c5a2b;
+  --c-sand: #d9c7ad;
+  --c-moss: #5b6b4e;
+  --c-clay: #b4553d;
+  --c-text: #1c1814;
+  --c-text-muted: #6b6158;
+  --c-text-on-dark: #f3ede4;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: clamp(2.8rem, 8vw, 7.5rem);
+  --fs-h2: clamp(2rem, 4.5vw, 3.75rem);
+  --fs-h3: clamp(1.4rem, 2.2vw, 2rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.125rem);
+  --fs-small: .875rem;
+  --d-fast: 160ms;
+  --d-base: 320ms;
+  --d-slow: 720ms;
+  --e-out: cubic-bezier(.22, 1, .36, 1);
+  --e-in-out: cubic-bezier(.65, 0, .35, 1);
+}

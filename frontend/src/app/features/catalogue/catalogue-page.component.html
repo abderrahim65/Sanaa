@@ -1,0 +1,136 @@
+<section class="catalogue">
+  <header class="intro">
+    <p class="eyebrow">Mobilier artisanal, pensé pour durer</p>
+    <h1>Trouvez une pièce qui vous ressemble.</h1>
+    <p>Décrivez votre besoin ou explorez les créations de l'atelier.</p>
+  </header>
+
+  <form class="search-panel" id="recherche" (ngSubmit)="search()">
+    <label class="query-field" for="catalogue-query">
+      Que recherchez-vous ?
+      <textarea
+        id="catalogue-query"
+        name="query"
+        rows="2"
+        maxlength="1000"
+        placeholder="Ex. une petite table pour un salon étroit, en bois clair, avec du rangement"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      ></textarea>
+    </label>
+
+    <div class="filters">
+      <label class="filter-field" for="category">Catégorie
+        <select id="category" name="category" [ngModel]="category()" (ngModelChange)="category.set($event)">
+          @for (option of categories; track option.value) { <option [value]="option.value">{{ option.label }}</option> }
+        </select>
+      </label>
+      <label class="filter-field" for="material">Matière
+        <input id="material" name="material" type="text" maxlength="100" placeholder="Ex. chêne" [ngModel]="material()" (ngModelChange)="material.set($event)" />
+      </label>
+      <label class="filter-field" for="max-width">Largeur max. (cm)
+        <input id="max-width" name="maxWidthCm" type="number" min="1" max="1000" [ngModel]="maxWidthCm()" (ngModelChange)="maxWidthCm.set($event === '' ? null : +$event)" />
+      </label>
+      <label class="filter-field" for="max-depth">Profondeur max. (cm)
+        <input id="max-depth" name="maxDepthCm" type="number" min="1" max="1000" [ngModel]="maxDepthCm()" (ngModelChange)="maxDepthCm.set($event === '' ? null : +$event)" />
+      </label>
+      <label class="filter-field" for="max-height">Hauteur max. (cm)
+        <input id="max-height" name="maxHeightCm" type="number" min="1" max="1000" [ngModel]="maxHeightCm()" (ngModelChange)="maxHeightCm.set($event === '' ? null : +$event)" />
+      </label>
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Recherche…' : 'Rechercher' }}
+      </button>
+    </div>
+  </form>
+
+  @if (error()) {
+    <p class="notice error" role="alert">{{ error() }}</p>
+  } @else if (response(); as searchResponse) {
+    @if (searchResponse.degraded && searchResponse.message) {
+      <p class="notice degraded" role="status">{{ searchResponse.message }}</p>
+    }
+
+    <section class="results" aria-labelledby="results-heading" aria-live="polite">
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">Sélection de l'atelier</p>
+          <h2 id="results-heading">
+            {{ results().length }} {{ results().length === 1 ? 'création trouvée' : 'créations trouvées' }}
+          </h2>
+        </div>
+        <span class="mode-badge">
+          @if (searchResponse.mode === 'semantic') {
+            Recherche sémantique
+          } @else if (searchResponse.mode === 'tfidf') {
+            Recherche TF-IDF
+          } @else {
+            Recherche texte
+          }
+        </span>
+      </div>
+
+      @if (results().length) {
+        <div class="product-grid">
+          @for (result of results(); track result.product.id) {
+            <article class="product-card">
+              <a class="product-visual" [routerLink]="['/produits', result.product.id]">
+                <img class="product-poster" [class.generic-poster]="!result.product.posterUrl" [src]="posterFor(result.product)" [alt]="result.product.name" [style.view-transition-name]="'product-' + result.product.id" />
+                <span class="visual-category">{{ result.product.category }}</span>
+                @if (result.product.has3D) {
+                  <span class="visual-tag">Aperçu 3D</span>
+                } @else {
+                  <span class="visual-tag">Aperçu catégorie</span>
+                }
+                <span class="visual-name">{{ result.product.name }}</span>
+              </a>
+              <div class="product-info">
+                <p class="product-material">{{ result.product.material }} · {{ result.product.finish }}</p>
+                <h3>
+                  <a [routerLink]="['/produits', result.product.id]">{{ result.product.name }}</a>
+                </h3>
+                <p>{{ result.product.shortDescription }}</p>
+                <p class="dimensions">
+                  {{ result.product.widthCm }} × {{ result.product.depthCm }} ×
+                  {{ result.product.heightCm }} cm
+                </p>
+                <div class="proximity" role="img" [attr.aria-label]="'Proximité : ' + (result.score * 100 | number:'1.0-0') + ' %'">
+                  <div class="proximity-label"><span>Proximité</span><span aria-hidden="true">{{ result.score * 100 | number:'1.0-0' }} %</span></div>
+                  <div class="proximity-track" aria-hidden="true"><span [style.width.%]="result.score * 100"></span></div>
+                </div>
+                <a class="details-link" [routerLink]="['/produits', result.product.id]">
+                  Voir la fiche <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <p class="notice empty" role="status">
+          Aucune création ne correspond à ces filtres. Modifiez votre recherche pour continuer.
+        </p>
+      }
+
+      <p class="search-footnote">
+        Les résultats aident à explorer le catalogue ; ils ne prédisent pas la satisfaction.
+      </p>
+      @if (auth.isClient) {
+        <div class="search-feedback" aria-live="polite">
+          @if (feedbackState() === 'sent') {
+            <p role="status">Merci, votre avis aidera à améliorer la recherche.</p>
+          } @else {
+            <span>Ces résultats vous ont-ils aidé ?</span>
+            <button type="button" [disabled]="feedbackState() === 'sending'" (click)="submitFeedback(true)">
+              Oui
+            </button>
+            <button type="button" [disabled]="feedbackState() === 'sending'" (click)="submitFeedback(false)">
+              Pas vraiment
+            </button>
+            @if (feedbackError()) { <small role="alert">{{ feedbackError() }}</small> }
+          }
+        </div>
+      }
+    </section>
+  } @else if (loading()) {
+    <p class="notice" role="status">Chargement du catalogue…</p>
+  }
+</section>

@@ -4,13 +4,23 @@ This project was generated using [Angular CLI](https://github.com/angular/angula
 
 ## Development server
 
-To start a local development server, run:
+Use a Node.js release supported by the installed Angular CLI. Start the API and private AI
+service in separate terminals, then start the frontend:
 
 ```bash
-ng serve
+dotnet run --project SANAA.Api --no-launch-profile --urls http://localhost:5080
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+```bash
+cd ai-service && uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+```bash
+cd frontend && npm start
+```
+
+The Angular development server proxies `/api` requests to the local .NET API. Open
+`http://localhost:4200/`; the application reloads when source files change.
 
 ## Code scaffolding
 

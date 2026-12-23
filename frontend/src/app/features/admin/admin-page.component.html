@@ -1,0 +1,115 @@
+<section class="workflow-page">
+  <header class="workflow-header">
+    <p class="eyebrow">Administration SANAA</p>
+    <h1>Vue d’ensemble</h1>
+    <p>Surveillez la recherche IA et gérez les comptes de démonstration.</p>
+  </header>
+
+  <section class="admin-section" aria-labelledby="ai-status-title">
+    <h2 id="ai-status-title">Recherche et service IA</h2>
+    @if (statusLoading()) {
+      <p class="notice" role="status">Chargement des indicateurs…</p>
+    } @else if (statusError()) {
+      <p class="notice error" role="alert">{{ statusError() }}</p>
+    } @else if (status(); as metrics) {
+      <div class="admin-metrics">
+        <article class="workflow-card">
+          <span class="metric-label">Service IA</span>
+          <strong>{{ metrics.available ? 'Disponible' : 'Mode texte' }}</strong>
+          <small>{{ metrics.mode }} · {{ metrics.modelVersion }}</small>
+        </article>
+        <article class="workflow-card">
+          <span class="metric-label">Catalogue indexé</span>
+          <strong>{{ metrics.documents }} produits</strong>
+          <small>{{ metrics.indexVersion }}</small>
+        </article>
+        <article class="workflow-card">
+          <span class="metric-label">Recherches / 24 h</span>
+          <strong>{{ metrics.recentSearches }}</strong>
+          <small>Échecs IA : {{ metrics.failureRate | percent:'1.0-1' }}</small>
+        </article>
+        <article class="workflow-card">
+          <span class="metric-label">Latence récente</span>
+          <strong>p50 {{ metrics.p50Ms }} ms</strong>
+          <small>p95 {{ metrics.p95Ms }} ms · utiles {{ metrics.feedbackUsefulRate | percent:'1.0-1' }}</small>
+        </article>
+      </div>
+      <p class="muted admin-fingerprint">
+        Empreinte catalogue : {{ metrics.catalogueFingerprint }}
+        @if (metrics.publishedAt) { · Publication {{ metrics.publishedAt | date:'medium' }} }
+        @if (metrics.previousVersion) { · Version précédente : {{ metrics.previousVersion }} }
+      </p>
+
+      @if (metrics.recentLatenciesMs.length > 1) {
+        <div class="workflow-card sparkline-card">
+          <div class="sparkline-header">
+            <span class="metric-label">Latence des dernières recherches ({{ metrics.recentLatenciesMs.length }} req.)</span>
+            <small>min {{ metrics.recentLatenciesMs[0] }} ms · p95 {{ metrics.p95Ms }} ms</small>
+          </div>
+          <svg class="latency-sparkline" viewBox="0 0 280 56" role="img" aria-label="Courbe de latence récente">
+            <polyline [attr.points]="sparklinePoints(metrics.recentLatenciesMs)" fill="none" stroke="var(--c-wood)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      }
+
+      @if (rollbackMessage()) {
+        <p class="notice" role="status">{{ rollbackMessage() }}</p>
+      }
+
+      <div class="admin-ai-actions">
+        <button class="secondary-button" type="button" (click)="loadStatus()">Actualiser l’état IA</button>
+        @if (auth.isAdmin) {
+          <button
+            class="secondary-button"
+            type="button"
+            [disabled]="!metrics.canRollback || rollbackBusy()"
+            (click)="rollbackAi()"
+          >
+            {{ rollbackBusy() ? 'Retour arrière…' : 'Revenir à la version précédente' }}
+          </button>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="admin-section" aria-labelledby="users-title">
+    <div class="admin-heading">
+      <div>
+        <p class="eyebrow">Accès</p>
+        <h2 id="users-title">Comptes utilisateurs</h2>
+      </div>
+      <button class="secondary-button" type="button" (click)="loadUsers()">Actualiser</button>
+    </div>
+    @if (actionError()) { <p class="notice error" role="alert">{{ actionError() }}</p> }
+    @if (usersLoading()) {
+      <p class="notice" role="status">Chargement des comptes…</p>
+    } @else if (usersError()) {
+      <p class="notice error" role="alert">{{ usersError() }}</p>
+    } @else {
+      <div class="admin-users">
+        @for (user of users(); track user.id) {
+          <article class="workflow-card admin-user">
+            <div>
+              <strong>{{ user.displayName }}</strong>
+              <span>{{ user.email }}</span>
+              <small>{{ user.roles.join(', ') }} · créé {{ user.createdAt | date:'mediumDate' }}</small>
+            </div>
+            <div class="admin-user-actions">
+              <span class="status-pill" [class.inactive]="!user.isActive">
+                {{ user.isActive ? 'Actif' : 'Désactivé' }}
+              </span>
+              <button
+                class="secondary-button"
+                type="button"
+                [disabled]="updatingUserId() === user.id || user.id === auth.user()?.id"
+                (click)="toggleUser(user)"
+              >
+                {{ user.isActive ? 'Désactiver' : 'Réactiver' }}
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</section>
